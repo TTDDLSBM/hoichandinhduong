@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hội Chẩn &amp; Theo Dõi Dinh Dưỡng Lâm Sàng</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Dinh Dưỡng LS" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width=%27192%27%20height=%27192%27%20rx=%2736%27%20fill=%27%230f766e%27/%3E%3Ccircle%20cx=%2796%27%20cy=%2772%27%20r=%2730%27%20fill=%27%23f0fdfa%27/%3E%3Cpath%20d=%27M42%20156c0-28%2024-46%2054-46s54%2018%2054%2046%27%20fill=%27%23f0fdfa%27/%3E%3Crect%20x=%27128%27%20y=%2724%27%20width=%2740%27%20height=%2740%27%20rx=%2710%27%20fill=%27%230284c7%27/%3E%3Cpath%20d=%27M148%2032v24M136%2044h24%27%20stroke=%27%23ffffff%27%20stroke-width=%275%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 12px;
+    }
+    .container { max-width: 1480px; margin: 0 auto; }
+
+    header {
+      background: linear-gradient(135deg, #0f766e, #0369a1);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    header h1 { font-size: 1.18rem; font-weight: 700; }
+    .header-meta { font-size: 0.8rem; opacity: 0.92; }
+
+    .top-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) {
+      .top-layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sub-heading {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      margin: 12px 0 10px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 10px; }
+
+    label.lbl {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(15,118,110,0.14);
+    }
+
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 9px;
+      margin-bottom: 10px;
+    }
+    .radio-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.81rem;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .radio-chip input { margin: 0; accent-color: var(--primary); }
+
+    /* Khẩu phần hiện tại & danh sách chèn từ mục 3 */
+    .intake-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .inserted-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .inserted-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+    }
+    .inserted-item-text {
+      color: #0f172a;
+      line-height: 1.35;
+    }
+    .inserted-item-ep {
+      color: #0369a1;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    .sym-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.84rem;
+    }
+    .sym-row:last-child { border-bottom: none; }
+    .sym-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #fafbfc;
+      margin-bottom: 10px;
+    }
+    .inline-opts {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-input {
+      width: 72px !important;
+      display: inline-block !important;
+      padding: 4px 6px !important;
+      font-size: 0.82rem !important;
+    }
+    .med-input {
+      width: 110px !important;
+      display: inline-block !important;
+      padding: 4px 6px !important;
+      font-size: 0.82rem !important;
+    }
+
+    .calc-strip {
+      background: var(--primary-light);
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      margin: 8px 0 10px;
+      color: #134e4a;
+    }
+
+    .cls-table-wrap { overflow-x: auto; margin-top: 8px; }
+    .cls-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .cls-table th, .cls-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 6px;
+      text-align: left;
+    }
+    .cls-table th { background: #f1f5f9; font-weight: 700; }
+    .cls-table input {
+      padding: 4px 6px;
+      font-size: 0.8rem;
+      border-radius: 5px;
+      min-width: 85px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #0369a1; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-insert { background: var(--accent); color: #fff; padding: 4px 8px; font-size: 0.74rem; border-radius: 5px; white-space: nowrap; }
+    .btn-insert:hover { background: #0369a1; }
+    .btn-insert-plan { background: #0f766e; color: #fff; padding: 4px 8px; font-size: 0.74rem; border-radius: 5px; white-space: nowrap; }
+    .btn-insert-plan:hover { background: #115e59; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; padding: 3px 7px; font-size: 0.75rem; border-radius: 5px; }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .lookup-list {
+      max-height: 460px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .lookup-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #f8fafc;
+    }
+    .lookup-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .lookup-code { font-weight: 700; color: var(--primary-dark); font-size: 0.85rem; }
+    .lookup-actions { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+    .lookup-stats { font-size: 0.76rem; color: #0369a1; font-weight: 600; margin: 2px 0; }
+    .lookup-note { font-size: 0.77rem; color: #475569; }
+
+    /* Khu vực Biên bản hội chẩn & soạn thảo giống Word */
+    .report-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .word-sheet-wrapper {
+      background: #64748b;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    .word-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #000000;
+      padding: 16mm 16mm 18mm 18mm;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 13pt;
+      line-height: 1.38;
+    }
+    [contenteditable="true"] {
+      outline: none;
+    }
+    [contenteditable="true"]:focus {
+      box-shadow: inset 0 0 0 1px #0284c7;
+      background: #f8fcff;
+    }
+
+    .doc-header-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1.15fr;
+      gap: 10px;
+      font-size: 10.5pt;
+      margin-bottom: 8px;
+    }
+    .doc-title-center {
+      text-align: center;
+      font-weight: bold;
+      font-size: 14pt;
+      margin: 8px 0 10px;
+      text-transform: uppercase;
+    }
+    .doc-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5pt;
+      margin-bottom: 8px;
+    }
+    .doc-meta-table td { padding: 2px 4px; vertical-align: top; }
+
+    /* Mẫu 1: khung CLS thả nổi bên phải để chữ tự tràn xuống khoảng trống phía dưới */
+    .m1-flow-wrap::after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+    .m1-cls-float {
+      float: right;
+      width: 43%;
+      margin: 0 0 8px 14px;
+      background: #fff;
+    }
+    @media (max-width: 780px) {
+      .m1-cls-float {
+        float: none;
+        width: 100%;
+        margin: 8px 0;
+      }
+    }
+    .doc-cls-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.8pt;
+    }
+    .doc-cls-table th, .doc-cls-table td {
+      border: 1px solid #000;
+      padding: 3px 4px;
+      vertical-align: top;
+    }
+    .doc-cls-table th { background: #f1f5f9; font-weight: bold; }
+
+    .m2-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5pt;
+      margin: 8px 0 10px;
+    }
+    .m2-grid-table th, .m2-grid-table td {
+      border: 1px solid #000;
+      padding: 5px 6px;
+      vertical-align: top;
+    }
+    .m2-grid-table th { text-align: center; font-weight: bold; background: #f8fafc; }
+
+    .m2-normal-lines div {
+      font-weight: normal !important;
+      margin-bottom: 2px;
+    }
+
+    .sig-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12pt;
+      clear: both;
+    }
+    .sig-box { width: 230px; }
+
+    table.list-tbl { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    table.list-tbl th, table.list-tbl td { border: 1px solid #e2e8f0; padding: 7px 8px; text-align: left; }
+    table.list-tbl th { background: #f8fafc; font-weight: 700; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
+    .badge-daily { background: #dbeafe; color: #1d4ed8; }
+    .badge-days { background: #fef3c7; color: #b45309; }
+    .toast { margin-top: 8px; font-size: 0.84rem; font-weight: 600; color: var(--primary-dark); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>HỆ THỐNG HỘI CHẨN DINH DƯỠNG LÂM SÀNG &amp; THEO DÕI ĐIỀU TRỊ</h1>
+      <div class="header-meta">Tích chọn thông tin thăm khám • Tự tính BMI, giảm cân, E/P, GLIM &amp; Refeeding • Biên bản Word chỉnh sửa trực tiếp • Lưu danh sách chung</div>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <label style="font-size:0.82rem; font-weight:600;">Cơ sở xuất file:</label>
+      <select id="coSoSelect" style="width:auto; padding:5px 8px; font-weight:700; color:#0f172a;" onchange="updateFileNamePreview()">
+        <option value="HN" selected>HN (Hà Nội)</option>
+        <option value="NB">NB (Ninh Bình)</option>
+      </select>
+      <span class="header-meta" id="fileNamePreviewBadge"></span>
+    </div>
+  </header>
+
+  <!-- PHẦN 1 + PHẦN 3 -->
+  <div class="top-layout">
+    <div>
+      <!-- PHẦN 1: NHẬP THÔNG TIN HỘI CHẨN -->
+      <div class="card">
+        <div class="card-title">
+          <span>PHẦN 1. THÔNG TIN HÀNH CHÍNH, KHÁM LÂM SÀNG &amp; CẬN LÂM SÀNG</span>
+          <button type="button" class="btn btn-secondary" onclick="resetAllInputs()">Làm mới toàn bộ</button>
+        </div>
+
+        <div class="sub-heading">1. Thông tin hành chính &amp; Khoa hội chẩn</div>
+        <div class="grid-3">
+          <div>
+            <label class="lbl" for="hoTenBN">Họ tên bệnh nhân *</label>
+            <input type="text" id="hoTenBN" placeholder="VD: NGUYỄN VĂN A" oninput="syncReportFromInputs()" />
+          </div>
+          <div>
+            <label class="lbl" for="tuoiBN">Tuổi</label>
+            <input type="number" id="tuoiBN" min="0" max="125" placeholder="VD: 63" oninput="recalcNutrition('age')" />
+          </div>
+          <div>
+            <label class="lbl" for="ngayHoiChan">Ngày hội chẩn</label>
+            <input type="date" id="ngayHoiChan" onchange="syncReportFromInputs(); updateFollowupPreview();" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="lbl">Giới tính (tích chọn)</label>
+            <div class="inline-opts">
+              <label class="radio-chip"><input type="radio" name="gioiTinh" value="Nam" onchange="syncReportFromInputs()" /> Nam</label>
+              <label class="radio-chip"><input type="radio" name="gioiTinh" value="Nữ" onchange="syncReportFromInputs()" /> Nữ</label>
+            </div>
+          </div>
+          <div>
+            <label class="lbl" for="maBN_buong">Mã BN / Buồng bệnh (tùy chọn)</label>
+            <input type="text" id="maBN_buong" placeholder="VD: P.305 - Giường 2" oninput="syncReportFromInputs()" />
+          </div>
+        </div>
+
+        <label class="lbl">Khoa (tích chọn)</label>
+        <div class="dept-grid" id="deptContainer"></div>
+
+        <div class="sub-heading">2. Khám lâm sàng và đánh giá dinh dưỡng</div>
+        <div class="grid-3">
+          <div>
+            <label class="lbl" for="canNangHT">Cân nặng hiện tại (kg)</label>
+            <input type="number" id="canNangHT" step="0.1" min="1" placeholder="kg" oninput="recalcNutrition('weight')" />
+          </div>
+          <div>
+            <label class="lbl" for="chieuCao">Chiều cao (cm)</label>
+            <input type="number" id="chieuCao" step="0.1" min="30" placeholder="cm" oninput="recalcNutrition('height')" />
+          </div>
+          <div>
+            <label class="lbl" for="bmiVal">BMI (kg/m²) — tự tính</label>
+            <input type="text" id="bmiVal" readonly placeholder="Tự động tính" style="background:#f8fafc; font-weight:700;" />
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div>
+            <label class="lbl" for="canNangCu">Cân nặng trước đây (kg)</label>
+            <input type="number" id="canNangCu" step="0.1" min="1" placeholder="kg" oninput="recalcNutrition('prevWeight')" />
+          </div>
+          <div>
+            <label class="lbl" for="soKgGiam">Giảm ... kg (tự tính / tự nhập)</label>
+            <input type="number" id="soKgGiam" step="0.1" min="0" placeholder="kg giảm" oninput="recalcNutrition('lostKg')" />
+          </div>
+          <div>
+            <label class="lbl" for="phanTramGiam">Phần trăm giảm cân (%)</label>
+            <input type="text" id="phanTramGiam" placeholder="% giảm" oninput="recalcNutrition('lostPct')" />
+          </div>
+          <div>
+            <label class="lbl">Trong ... ngày/tháng</label>
+            <div class="inline-opts">
+              <input type="number" id="thoiGianGiamSo" class="mini-input" min="1" placeholder="Số" oninput="recalcNutrition('lossTime')" />
+              <label class="radio-chip"><input type="radio" name="donViThoiGianGiam" value="ngày" onchange="recalcNutrition('lossTime')" /> Ngày</label>
+              <label class="radio-chip"><input type="radio" name="donViThoiGianGiam" value="tháng" onchange="recalcNutrition('lossTime')" /> Tháng</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="lbl">Lượng ăn giảm</label>
+            <div class="inline-opts">
+              <label class="radio-chip"><input type="radio" name="luongAnGiam" value="0–25%" onchange="recalcNutrition('intakeLoss')" /> 0–25%</label>
+              <label class="radio-chip"><input type="radio" name="luongAnGiam" value="25–50%" onchange="recalcNutrition('intakeLoss')" /> 25–50%</label>
+              <label class="radio-chip"><input type="radio" name="luongAnGiam" value="50–75%" onchange="recalcNutrition('intakeLoss')" /> 50–75%</label>
+              <label class="radio-chip"><input type="radio" name="luongAnGiam" value="custom" onchange="recalcNutrition('intakeLoss')" /> Khác:</label>
+              <input type="text" id="luongAnGiamKhac" class="med-input" placeholder="Tự nhập %" oninput="recalcNutrition('intakeLoss')" />
+            </div>
+          </div>
+          <div>
+            <label class="lbl">Trong khoảng thời gian</label>
+            <div class="inline-opts">
+              <label class="radio-chip"><input type="radio" name="khoangTGAnGiam" value="1 tuần" onchange="recalcNutrition('intakeLoss')" /> 1 tuần</label>
+              <label class="radio-chip"><input type="radio" name="khoangTGAnGiam" value="1 tháng" onchange="recalcNutrition('intakeLoss')" /> 1 tháng</label>
+              <label class="radio-chip"><input type="radio" name="khoangTGAnGiam" value="3 tháng" onchange="recalcNutrition('intakeLoss')" /> 3 tháng</label>
+              <label class="radio-chip"><input type="radio" name="khoangTGAnGiam" value="6 tháng" onchange="recalcNutrition('intakeLoss')" /> 6 tháng</label>
+              <label class="radio-chip"><input type="radio" name="khoangTGAnGiam" value="custom" onchange="recalcNutrition('intakeLoss')" /> Khác:</label>
+              <input type="text" id="khoangTGAnGiamKhac" class="med-input" placeholder="Tự nhập" oninput="recalcNutrition('intakeLoss')" />
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label class="lbl">Tình trạng bệnh lý (tích chọn)</label>
+          <div class="inline-opts">
+            <label class="radio-chip"><input type="radio" name="tinhTrangBenhLy" value="Bình thường" onchange="recalcNutrition('diag')" /> Bình thường</label>
+            <label class="radio-chip"><input type="radio" name="tinhTrangBenhLy" value="Nhẹ (gãy xương, bệnh mạn tính hoặc có biến chứng cấp, ung thư)" onchange="recalcNutrition('diag')" /> Nhẹ (gãy xương, bệnh mạn tính/biến chứng cấp, ung thư)</label>
+            <label class="radio-chip"><input type="radio" name="tinhTrangBenhLy" value="Trung bình (Phẫu thuật lớn, viêm phổi, K máu)" onchange="recalcNutrition('diag')" /> Trung bình (Phẫu thuật lớn, viêm phổi, K máu)</label>
+            <label class="radio-chip"><input type="radio" name="tinhTrangBenhLy" value="Nặng (chấn thương sọ não, ghép tủy xương, ICU)" onchange="recalcNutrition('diag')" /> Nặng (chấn thương sọ não, ghép tủy xương, ICU)</label>
+          </div>
+        </div>
+
+        <!-- Khẩu phần hiện tại (ô rộng + danh sách từng lần chèn từ Mục 3 + tự tính tổng E & P) -->
+        <div class="intake-box">
+          <div style="margin-bottom:8px;">
+            <label class="lbl" for="khauPhanHienTai">Khẩu phần hiện tại (tự nhập chi tiết khẩu phần ăn uống, sữa, dịch truyền...)</label>
+            <textarea id="khauPhanHienTai" rows="3" style="min-height:68px; resize:vertical;" placeholder="Nhập chi tiết khẩu phần hiện tại tại đây (hoặc bấm + Chèn ở Mục 3 bên phải để thêm từng mục vào danh sách bên dưới)..." oninput="syncReportFromInputs()"></textarea>
+          </div>
+
+          <div id="currentIntakeListWrap" style="display:none; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span style="font-size:0.8rem; font-weight:700; color:#0369a1;">Danh sách đã chèn từ Mục 3 (tự tính tổng E &amp; P):</span>
+              <button type="button" class="btn btn-danger" onclick="clearInsertedCurrentIntake()">Xóa tất cả mục chèn</button>
+            </div>
+            <div class="inserted-list" id="currentIntakeList"></div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:0;">
+            <div>
+              <label class="lbl" for="kpNangLuong">==&gt; Tổng E (Kcal) — tự tính khi chèn hoặc tự nhập</label>
+              <input type="text" id="kpNangLuong" placeholder="VD: 1200 Kcal" oninput="onManualEPInput()" />
+            </div>
+            <div>
+              <label class="lbl" for="kpDam">Tổng P (g) — tự tính khi chèn hoặc tự nhập</label>
+              <input type="text" id="kpDam" placeholder="VD: 45 g" oninput="onManualEPInput()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Hướng điều trị tiếp: chèn từ Mục 3 tiếp sau phần chế độ ăn -->
+        <div class="intake-box" style="border-color:#99f6e4; background:#f0fdfa;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <label class="lbl" style="margin-bottom:0; color:#115e59;">Hướng điều trị tiếp — Chế độ ăn &amp; Dinh dưỡng bổ sung / Tĩnh mạch (chèn từ Mục 3 hoặc tự nhập):</label>
+            <button type="button" class="btn btn-danger" id="btnClearPlanItems" style="display:none;" onclick="clearInsertedPlanItems()">Xóa danh sách chèn</button>
+          </div>
+          <div class="inserted-list" id="planIntakeList" style="margin-bottom:6px;"></div>
+          <textarea id="huongDieuTriCheDoAn" rows="2" style="min-height:52px; resize:vertical;" placeholder="Tự nhập thêm hướng điều trị chế độ ăn / sữa / dịch truyền tiếp theo (hoặc bấm '+ Hướng ĐT' ở Mục 3 bên phải)..." oninput="syncReportFromInputs()"></textarea>
+        </div>
+
+        <div class="calc-strip" id="autoEvalSummary">
+          Đánh giá tự động (GLIM / NRS 2002 / Nguy cơ hội chứng nuôi ăn lại): Nhập cân nặng, chiều cao, mức giảm cân, khẩu phần để tính tự động.
+        </div>
+
+        <!-- Triệu chứng tiêu hóa & toàn thân -->
+        <div class="sym-box" id="symptomsBox"></div>
+
+        <div class="sub-heading">3. Kết quả Cận lâm sàng (CLS) — Bảng theo dõi theo các cột ngày</div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px;">
+          <button type="button" class="btn btn-secondary" onclick="addClsDateColumn()">+ Thêm cột ngày CLS</button>
+          <span style="font-size:0.79rem; color:var(--muted);">Nhập tiêu đề ngày ở hàng đầu bảng CLS (VD: 09/12, 07/12...), kết quả tự động link sang biên bản &amp; tham gia đánh giá Refeeding/GLIM.</span>
+        </div>
+        <div class="cls-table-wrap">
+          <table class="cls-table" id="clsInputTable"></table>
+        </div>
+        <div style="margin-top:8px;">
+          <label class="lbl" for="clsExtraNote">Ghi chú / Xét nghiệm tự nhập thêm</label>
+          <textarea id="clsExtraNote" style="min-height:52px;" placeholder="Nhập thêm xét nghiệm khác nếu có..." oninput="syncReportFromInputs()"></textarea>
+        </div>
+
+        <!-- Nhắc theo dõi lại -->
+        <div style="background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #f59e0b; border-radius:8px; padding:10px 12px; margin-top:12px;">
+          <label class="lbl" style="color:#92400e;">📅 Thêm vào Danh sách bệnh nhân hội chẩn cần theo dõi lại (Phần 2):</label>
+          <div class="inline-opts" style="margin:6px 0;">
+            <label class="radio-chip"><input type="radio" name="loaiTheoDoi" value="none" checked onchange="toggleCustomDays()" /> Không đưa vào DS</label>
+            <label class="radio-chip"><input type="radio" name="loaiTheoDoi" value="daily" onchange="toggleCustomDays()" /> Hàng ngày</label>
+            <label class="radio-chip"><input type="radio" name="loaiTheoDoi" value="1" onchange="toggleCustomDays()" /> Sau 1 ngày</label>
+            <label class="radio-chip"><input type="radio" name="loaiTheoDoi" value="2" onchange="toggleCustomDays()" /> Sau 2 ngày</label>
+            <label class="radio-chip"><input type="radio" name="loaiTheoDoi" value="3" onchange="toggleCustomDays()" /> Sau 3 ngày</label>
+            <label class="radio-chip"><input type="radio" name="loaiTheoDoi" value="custom" onchange="toggleCustomDays()" /> Tùy chọn sau:</label>
+            <input type="number" id="soNgayTuyChon" class="mini-input" min="1" max="365" disabled placeholder="Ngày" oninput="updateFollowupPreview()" />
+            <span style="font-size:0.82rem;">ngày</span>
+          </div>
+          <div style="font-size:0.82rem; color:#78350f;" id="followupPreview">Ngày theo dõi dự kiến: <strong>Chưa chọn</strong></div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+          <button type="button" class="btn btn-primary" onclick="luuVaGuiDanhSachChung()">
+            💾 Lưu &amp; Gửi lên Danh sách chung (Google Sheets)
+          </button>
+          <button type="button" class="btn btn-accent" onclick="themVaoDsTheoDoi()">
+            📌 Lưu vào DS theo dõi lại
+          </button>
+        </div>
+        <div class="toast" id="mainToast"></div>
+      </div>
+
+      <!-- PHẦN 2: DANH SÁCH BỆNH NHÂN THEO DÕI LẠI -->
+      <div class="card">
+        <div class="card-title">
+          <span>PHẦN 2. DANH SÁCH BỆNH NHÂN HỘI CHẨN CẦN THEO DÕI LẠI (<span id="countFollowup">0</span>)</span>
+          <button type="button" class="btn btn-secondary" onclick="taiDanhSachTuSheet()">🔄 Tải lại từ Sheet</button>
+        </div>
+        <div class="grid-2">
+          <input type="text" id="searchFollowup" placeholder="Tìm tên BN, khoa, chẩn đoán..." oninput="renderFollowupTable()" />
+          <select id="filterFollowupType" onchange="renderFollowupTable()">
+            <option value="ALL">Tất cả lịch theo dõi</option>
+            <option value="daily">Hàng ngày</option>
+            <option value="days">Theo số ngày (1, 2, 3 hoặc tùy chọn)</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="list-tbl">
+            <thead>
+              <tr>
+                <th>Bệnh nhân</th>
+                <th>Khoa / Cân nặng</th>
+                <th>Tần suất</th>
+                <th>Ngày theo dõi tới</th>
+                <th>Đánh giá / Hướng điều trị</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="followupTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN 3: TRA CỨU DANH MỤC BỮA Ăn (RIÊNG TỪNG MÃ) & SỮA / DỊCH TRUYỀN -->
+    <div class="card" style="position:sticky; top:12px;">
+      <div class="card-title">
+        <span>PHẦN 3. TRA CỨU BỮA Ăn &amp; SỮA / DỊCH TRUYỀN</span>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabMeals" onclick="switchLookupTab('meals')">🍽️ Thực đơn (từng mã riêng)</button>
+        <button type="button" class="tab-btn" id="tabNutrition" onclick="switchLookupTab('nutrition')">💧 Sữa (ONS) &amp; Dịch truyền TM</button>
+      </div>
+      <input type="text" id="lookupSearch" placeholder="Gõ mã riêng: BT01, BT02, DD01, DD01A, TM04, TN02, Smoflipid..." oninput="renderLookupList()" style="margin-bottom:8px;" />
+      <div class="lookup-list" id="lookupList"></div>
+    </div>
+  </div>
+
+  <!-- BIÊN BẢN HỘI CHẨN Ở DƯỚI CÙNG (MẪU 1 & MẪU 2) -->
+  <div class="card">
+    <div class="card-title">
+      <span>BIÊN BẢN HỘI CHẨN DINH DƯỠNG (SOẠN THẢO TRỰC TIẾP NHƯ WORD — TỰ XÓA &amp; SỬA TỰ DO)</span>
+      <div class="inline-opts">
+        <button type="button" class="tab-btn active" id="btnMau1" onclick="switchReportTemplate(1)">📄 MẪU HỘI CHẨN 1 (Kèm bảng XN bên phải)</button>
+        <button type="button" class="tab-btn" id="btnMau2" onclick="switchReportTemplate(2)">📋 BIỂU MẪU HỘI CHẨN 2 (Bảng đánh giá 3 cột)</button>
+      </div>
+    </div>
+
+    <div class="report-toolbar">
+      <button type="button" class="btn btn-accent" onclick="syncReportFromInputs(true)">↺ Cập nhật lại từ thông tin đã nhập</button>
+      <button type="button" class="btn btn-primary" onclick="luuVaGuiDanhSachChung()">☁️ Lưu phiếu vào Danh sách chung</button>
+      <button type="button" class="btn btn-secondary" onclick="exportReportToWord()">📥 Xuất file Word (.doc)</button>
+      <button type="button" class="btn btn-secondary" onclick="window.print()">🖨️ In trang A4</button>
+      <span style="font-size:0.8rem; color:#334155;">Tên file: <strong id="exportFileNameLabel"></strong></span>
+    </div>
+
+    <div class="word-sheet-wrapper">
+      <div class="word-page" id="reportWordPage" contenteditable="true" spellcheck="false"></div>
+    </div>
+  </div>
+
+  <!-- DANH SÁCH CHUNG CÁC PHIẾU HỘI CHẨN ĐÃ LƯU -->
+  <div class="card">
+    <div class="card-title">
+      <span>DANH SÁCH CHUNG CÁC PHIẾU HỘI CHẨN ĐÃ LƯU (<span id="countGeneralList">0</span>)</span>
+      <input type="text" id="searchGeneralList" placeholder="Tìm theo Ngày tháng năm - khoa - tên BN..." oninput="renderGeneralList()" style="max-width:340px;" />
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="list-tbl">
+        <thead>
+          <tr>
+            <th>Tên phiếu (Ngày tháng năm - khoa - tên BN)</th>
+            <th>Mẫu</th>
+            <th>Tóm tắt kết luận</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="generalListBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyhSUJZ-0orUA3rNlQkxLbrFh6Yhn5jQ_Embs03H_-4LoS8deU8wmb0xA4Ron5EK9zV/exec";
+
+  const DEPARTMENTS = [
+    "Hồi sức - cấp cứu - chống độc", "Tim mạch", "Nhi", "Ngoại TH", "Phụ sản",
+    "Gây mê hồi sức", "YHHN - ung bướu", "Huyết học", "Nhiệt đới", "Dị ứng MDLS",
+    "Hô hấp", "Tiêu hóa", "Thận", "Nội tiết", "CXK",
+    "Mắt - RHM", "TMH", "Thần kinh", "Chấn thương chỉnh hình"
+  ];
+
+  const CLS_FIELDS = [
+    "Glucose",
+    "Ure/Cre/eGFR",
+    "AST/ALT",
+    "Na/K",
+    "Magie/Phosphor",
+    "Alb/Pre-Alb",
+    "Hb/Hct/PLT/WBC",
+    "CRP"
+  ];
+
+  const MEAL_CATALOG = [{"code": "BT01", "name": "Thực đơn bệnh lý thông thường BT01 (02/11/2026)", "stats": "E: 2000–2100 kcal | P: 90–95g | L: 50–55g | G: 300–310g", "note": "3 bữa chính (6h-7h, 10h30-11h30, 16h30-17h30). Không dùng canh giá đỗ. Dầu ăn TB 25ml/ngày."}, {"code": "BT01 - Tâm thần / NN01", "name": "BT01 Viện Sức khỏe tâm thần / Thực đơn NN01", "stats": "E: 2000–2100 kcal | P: 90–95g | L: 50–55g | G: 300–310g", "note": "Rau lá chỉ ăn xào, củ quả ăn luộc; thịt kho 50% nạc 50% mỡ."}, {"code": "BT01 - Thần kinh", "name": "BT01 Thần kinh (cá không xương)", "stats": "E: 2000–2100 kcal | P: 90–95g | L: 50–55g | G: 300–310g", "note": "Áp dụng cho đối tượng ăn cá không xương (cá phi lê, tôm, thịt...). Không canh giá đỗ."}, {"code": "BT01 - RHM", "name": "BT01 Răng Hàm Mặt", "stats": "E: 2000–2100 kcal | P: 90–95g | L: 50–55g | G: 300–310g", "note": "Món mềm/dễ nhai, 3 bữa sáng-trưa-chiều, dầu ăn TB 25ml/ngày."}, {"code": "BT02", "name": "Thực đơn bệnh lý thông thường BT02 (02/11/2026)", "stats": "NL: 1700–1800 kcal | P: 85–90g | L: 40–45g | G: 250–260g", "note": "3 bữa chính, định lượng đạm/tinh bột giảm nhẹ so với BT01. Dầu ăn TB 25ml/ngày."}, {"code": "BT03", "name": "Thực đơn bệnh lý thông thường BT03 (02/11/2026)", "stats": "NL: 1500–1600 kcal | P: 75–80g | L: 40–45g | G: 210–220g", "note": "3 bữa chính, năng lượng vừa phải. Dầu ăn TB 25ml/ngày."}, {"code": "BT04", "name": "Chế độ BT04 (cơm tự chọn 3 bữa)", "stats": "E: 2100–2200 kcal | P: 110–115g | L: 60–65g | G: 270–280g", "note": "Kèm sữa chua/Yakult buổi sáng, quả chín 150g trưa & chiều. Dầu ăn TB 30ml/ngày."}, {"code": "BT05", "name": "Chế độ ăn BT05 (3 cháo 500ml + 1 phụ 15h)", "stats": "E: 950–1000 kcal | P: 45–50g | L: 20–25g | G: 130–135g", "note": "3 bữa cháo 500ml + bữa phụ 14h30-15h (sữa + bánh ngọt hoặc cháo 300ml)."}, {"code": "BT06", "name": "Chế độ ăn BT06 (3 cháo 250ml + 1 phụ 15h)", "stats": "E: 450–500 kcal | P: 23–25g | L: 10–13g | G: 65–68g", "note": "3 bữa cháo 250ml + bữa phụ 15h (sữa + bánh hoặc chè 250ml)."}, {"code": "BT07", "name": "Chế độ ăn BT07 (4 bữa mềm)", "stats": "E: 1000–1100 kcal | P: 50–55g | L: 25–30g | G: 150–160g", "note": "Kết hợp cháo/phở/bún/súp 500ml và bữa phụ 15h."}, {"code": "BT08", "name": "Chế độ ăn BT08 - Cháo xay (3 cháo 250ml)", "stats": "E: 450–500 kcal | P: 23–25g | L: 10–13g | G: 65–68g", "note": "Cháo xay 250ml x 3 bữa (6h-7h, 10h30-11h30, 16h30-17h30)."}, {"code": "BT09", "name": "Chế độ ăn BT09 (cháo xay 100ml)", "stats": "E: 180–200 kcal | P: 10–15g | L: 5–10g | G: 20–25g", "note": "Cháo xay 100ml x 3 bữa, đựng bát con vít nilon."}, {"code": "BT10", "name": "Thực đơn BT10 (ăn nhẹ/khẩu phần nhỏ)", "stats": "E: 1100–1200 kcal | P: 50–60g | L: 30–40g | G: 160–180g", "note": "Gạo tẻ 80g/bữa trưa & tối, cháo/phở sáng, canh rau nấu thịt 250ml. Dầu 15ml/ngày."}, {"code": "BT11", "name": "Chế độ ăn BT11", "stats": "E: 1800–1900 kcal | P: 70–80g | L: 60–70g | G: 230–240g", "note": "Sáng cháo/bánh mì/xôi; trưa & tối cơm gạo tẻ 120g + rau 150g + canh rau 30g."}, {"code": "DC01", "name": "Chế độ ăn DC01 (giảm chất béo)", "stats": "E: 1250–1300 kcal | P: 50–55g | L: 5–10g | G: 220–230g", "note": "Cháo sáng 500ml; trưa & tối cơm 120g + thịt luộc/hấp/áp chảo/rim ít béo + rau luộc 150g."}, {"code": "DC02", "name": "Chế độ ăn DC02 (giảm chất béo tối đa)", "stats": "E: 600–700 kcal | P: 35–40g | L: 5–10g | G: 95–100g", "note": "Cháo 500ml + súp 500ml, ưu tiên lòng trắng trứng/thịt nạc thăn/ức gà/thịt bò, giảm chất béo tối đa."}, {"code": "DD01", "name": "Thực đơn DD01 (02/11/2026)", "stats": "Chế độ bệnh lý Đái tháo đường / chuyển hóa", "note": "Cốc rau 150g bữa sáng, cơm 80g/bữa trưa & tối, canh rau 150g. Rau xào ít dầu mỡ."}, {"code": "DD01A", "name": "Thực đơn DD01A - Gạo lứt (02/11/2026)", "stats": "Chế độ bệnh lý Đái tháo đường / chuyển hóa", "note": "Dùng gạo lứt 80g/bữa trưa & tối, cốc rau 150g bữa sáng, canh rau 150g."}, {"code": "DD01 TK", "name": "Thực đơn DD01 Thần kinh (02/11/2026)", "stats": "Chế độ DD01 chuyên khoa Thần kinh", "note": "Cốc rau 150g bữa sáng, cơm 80g/bữa trưa & tối, canh rau 150g, ưu tiên thực phẩm phù hợp chuyên khoa."}, {"code": "DD02", "name": "Thực đơn DD02 (02/11/2026)", "stats": "Chế độ DD02", "note": "Cơm 120g/bữa trưa & tối, cốc rau 150g bữa sáng, canh rau 150g. Không canh giá đỗ."}, {"code": "DD03", "name": "Thực đơn DD03 (giàu đạm, kiểm soát đường/chất xơ)", "stats": "E: 1700–1800 kcal | P: 105–110g | L: 50–55g | G: 225–230g | Xơ: 15–20g", "note": "7 thực đơn luân phiên, kèm quả 100g / sữa chua ít đường hoặc không đường / Yakult. BN ĐTĐ tránh quả quá ngọt."}, {"code": "DD04", "name": "Thực đơn DD04 (2 món mặn, muối 5g/ngày)", "stats": "E: 1600–1700 kcal | P: 60–65g | L: 40–45g | G: 250–255g | Xơ: 15–20g", "note": "Kiêng rau muống, rau giền, giá đỗ, rau ngót, đậu quả. Muối 5g/ngày; dầu 30ml/ngày."}, {"code": "DD05", "name": "Thực đơn DD05 (3 cháo 500ml)", "stats": "E: 800–900 kcal | P: 45–50g | L: 20–25g | G: 115–120g | Xơ: 7–10g", "note": "3 bữa cháo thịt nạc/tim lợn/thịt gà 500ml + cốc canh rau 150g mỗi bữa."}, {"code": "DD06A", "name": "Thực đơn DD06A (đóng cốc - 6 bữa x 300ml)", "stats": "NL: 1800–1900 kcal | P: 95–100g | L: 60–65g | G: 220–225g | Xơ: 10–15g", "note": "6 bữa/ngày (5h30–21h), mỗi bữa 300ml đóng cốc; có bột gạo lứt, đậu xanh, trứng/cá/ức gà/thịt thăn, Kaboost, sữa bột, men Amylase."}, {"code": "DD06B", "name": "Thực đơn DD06B (đóng túi - 6 bữa x 300ml)", "stats": "NL: 1800–1900 kcal | P: 95–100g | L: 60–65g | G: 220–225g | Xơ: 10–15g", "note": "6 bữa/ngày (5h30–21h), mỗi bữa 300ml đóng túi; thành phần dinh dưỡng tương đương DD06A."}, {"code": "DD07A", "name": "Thực đơn DD07A (đóng cốc - 6 bữa x 100ml)", "stats": "NL: 600–650 kcal | P: 30–35g | L: 20–25g | G: 70–75g | Xơ: 3–5g", "note": "6 bữa/ngày, mỗi bữa 100ml đóng cốc."}, {"code": "DD07B", "name": "Thực đơn DD07B (đóng túi - 6 bữa x 100ml)", "stats": "NL: 600–650 kcal | P: 30–35g | L: 20–25g | G: 70–75g | Xơ: 3–5g", "note": "6 bữa/ngày, mỗi bữa 100ml đóng túi."}, {"code": "DN1", "name": "Thực đơn Giai đoạn 1 - Nuốt khó (DN1)", "stats": "Phát kèm chất làm đặc 3g và thìa 5ml", "note": "1 gói chất làm đặc theo chỉ định nuốt khó giai đoạn 1."}, {"code": "DN1A", "name": "Thực đơn Giai đoạn 1 - Nuốt khó (DN1A - nước cháo 100ml)", "stats": "NL: ~50 kcal | P: 1g | G: 12g", "note": "Nước cháo 100ml kèm chất làm đặc 3g và thìa 5ml."}, {"code": "DN1B", "name": "Thực đơn Giai đoạn 1 - Nuốt khó (DN1B - Sure Prevent Gold 200ml)", "stats": "NL: 207 kcal | P: 7g | L: 7g | G: 29g", "note": "Sure Prevent Gold 200ml kèm chất làm đặc 3g và thìa 5ml."}, {"code": "DN1C", "name": "Thực đơn Giai đoạn 1 - Nuốt khó (DN1C - Pocari 350ml)", "stats": "NL: 92 kcal | G: 23g", "note": "Pocari 350ml kèm chất làm đặc 3g và thìa 5ml."}, {"code": "DN1D", "name": "Thực đơn Giai đoạn 1 - Nuốt khó (DN1D - Lavie 350ml)", "stats": "Bù dịch làm đặc", "note": "Lavie 350ml kèm chất làm đặc 3g và thìa 5ml."}, {"code": "DN2A", "name": "Thực đơn Giai đoạn 2 - Nuốt khó (DN2A - súp 300ml)", "stats": "NL: 245–260 kcal", "note": "Súp bí ngô/rau lá/củ dền 300ml + chất làm đặc 3g."}, {"code": "DN2B", "name": "Thực đơn Giai đoạn 2 - Nuốt khó (DN2B - cháo 300ml)", "stats": "NL: 250–280 kcal | P: 15–18g", "note": "Cháo hạt 300ml dành cho giai đoạn 2 rối loạn nuốt."}, {"code": "DN2T", "name": "Thực đơn Giai đoạn 2 - Nuốt khó (DN2T - thạch 100ml)", "stats": "NL: 250–260 kcal | P: 7–10g", "note": "Thạch cao năng lượng 100ml (Peptizer, Gelatin, MCT, Malto)."}, {"code": "DN31", "name": "Thực đơn Giai đoạn 3 - Nuốt khó (DN31 - cơm nát 200g)", "stats": "E: 470 kcal/bữa | P: 20–25g | L: 9–11g | G: 65–70g", "note": "Cơm nát 200g, món mặn xay/hấp rưới nước sốt sánh sệt, canh rau chín nhừ + chất làm đặc 5g."}, {"code": "EBT01", "name": "Chế độ EBT01 (Trẻ thông thường 4–9 tuổi)", "stats": "E: 1600–1700 kcal | P: 78–85g | L: 50–60g | G: 200–220g", "note": "4 thực đơn, gồm bữa sáng, cơm trưa/chiều + canh rau nấu thịt 150ml + sữa chua/Yakult. Dầu TB 25ml/ngày."}, {"code": "GM01", "name": "Thực đơn GM01", "stats": "NL: 1500–1600 kcal | P: 65–75g | G: 235–245g", "note": "Cơm 120g/bữa; rau luộc 200g, canh rau 30g. Dầu ăn cả ngày 15ml."}, {"code": "GM02", "name": "Thực đơn GM02", "stats": "NL: 1700–1800 kcal | P: 70–80g | G: 280–290g", "note": "Cơm 150g/bữa; rau luộc 200g, canh rau 30g. Dầu ăn cả ngày 15ml."}, {"code": "GO01", "name": "Thực đơn GO01 (chỉnh 2 món mặn)", "stats": "E: 1500–1600 kcal | P: 55–60g | L: 45–50g | G: 240–250g", "note": "Không dùng nước ninh xương/nước luộc thịt; dầu ăn cả ngày 30ml."}, {"code": "GO02", "name": "Thực đơn GO02 (chỉnh 2 món mặn)", "stats": "E: 1900–2000 kcal | P: 75–80g | L: 45–50g | G: 290–300g", "note": "Không dùng nước ninh xương/nước luộc thịt; dầu ăn cả ngày 30ml."}, {"code": "GT01", "name": "Thực đơn GT01 (cơm ghép tủy)", "stats": "E: 2200–2300 kcal | Kali: 1690–1695mg", "note": "Không ăn rau muống, không ăn bún, quả rửa sạch không bổ miếng; dầu 30ml/ngày."}, {"code": "GT02", "name": "Thực đơn GT02 (ghép tủy)", "stats": "E: 2000–2100 kcal", "note": "Chế độ ghép tủy, đảm bảo an toàn thực phẩm, dầu 30ml/ngày."}, {"code": "GT03", "name": "Thực đơn GT03 (ghép tủy ăn mềm)", "stats": "E: 1000–1100 kcal", "note": "Chế độ ghép tủy dạng ăn mềm."}, {"code": "HP01A", "name": "Thực đơn HP01A (đóng cốc - 6 bữa x 300ml)", "stats": "NL: 1800–1900 kcal | P: 95–100g | L: 60–65g | G: 220–225g", "note": "Thay bí đỏ bằng rau xanh (su su/cải xanh), đóng cốc 300ml/bữa."}, {"code": "HP01B", "name": "Thực đơn HP01B (đóng túi - 6 bữa x 300ml)", "stats": "NL: 1800–1900 kcal | P: 95–100g | L: 60–65g | G: 220–225g", "note": "Thay bí đỏ bằng rau xanh (su su/cải xanh), đóng túi 300ml/bữa."}, {"code": "HP02A", "name": "Thực đơn HP02A (đóng cốc - 6 bữa x 100ml)", "stats": "NL: 600–650 kcal | P: 30–35g | L: 30–35g | G: 70–75g", "note": "6 bữa/ngày x 100ml đóng cốc, thay bí đỏ bằng rau xanh."}, {"code": "HP02B", "name": "Thực đơn HP02B (đóng túi - 6 bữa x 100ml)", "stats": "NL: 600–650 kcal | P: 30–35g | L: 30–35g | G: 70–75g", "note": "6 bữa/ngày x 100ml đóng túi, thay bí đỏ bằng rau xanh."}, {"code": "HP03", "name": "Thực đơn HP03 (dung dịch cà rốt 4 bữa x 100ml)", "stats": "NL: 91.2 kcal | P: 3.6g | G: 19.2g", "note": "Mỗi bữa 60g cà rốt xay nấu được 100ml dung dịch cà rốt (tổng 240g cà rốt/ngày)."}, {"code": "HTN01", "name": "Thực đơn HTN01 (Nhi thận)", "stats": "NL: 1250–1350 kcal | P: 40–45g", "note": "Không ăn rau muống, rau giền, rau khoai lang. Muối 5g/ngày (1g muối = 5ml nước mắm)."}, {"code": "HTN02", "name": "Thực đơn HTN02 (Trẻ 13–15t suy thận)", "stats": "NL: 1500–1600 kcal | P: 50–55g", "note": "Không ăn rau muống, rau giền, rau khoai lang. Muối 5g/ngày."}, {"code": "HTN03", "name": "Thực đơn HTN03 (TNT chu kỳ, HCTH)", "stats": "NL: 2000–2100 kcal | P: 76–80g", "note": "Không ăn rau muống, rau giền, rau khoai lang. Muối 5g/ngày."}, {"code": "MCT01", "name": "Chế độ ăn MCT01 (70% MCT, giảm chất béo tối đa)", "stats": "NL: 1450–1500 kcal | P: 50–55g | L: 25–30g", "note": "Bổ sung bột MCT 10g/bữa vào cháo/cơm/súp, giảm chất béo tối đa."}, {"code": "MCT02", "name": "Chế độ ăn MCT02 (70% MCT, giảm chất béo tối đa)", "stats": "NL: 800–850 kcal | P: 35–40g | L: 25–30g", "note": "Bổ sung bột MCT 10g/bữa vào cháo/cơm/súp, giảm chất béo tối đa."}, {"code": "NK01", "name": "Thực đơn NK01 (nước cháo 200ml)", "stats": "NL: 100 kcal", "note": "Gạo tẻ 50g, muối 2g, nấu nước cháo 200ml."}, {"code": "NK02", "name": "Thực đơn NK02 (Maltodextrin + Lavie)", "stats": "NL: 300 kcal | G: 75g", "note": "6 gói Maltodextrin 25g + Lavie 330ml."}, {"code": "SK01", "name": "Thực đơn SK01", "stats": "E: 2000–2100 kcal | P: 95–100g | L: 60–65g | G: 290–300g", "note": "Không ăn rau cải xanh, cải canh, rau muống, rau ngót. Dầu ăn cả ngày 30ml."}, {"code": "TM01", "name": "Thực đơn TM01 (muối 4g)", "stats": "Chế độ kiểm soát muối 4g/ngày", "note": "Áp dụng theo chỉ định bệnh lý tim mạch - chuyển hóa, hạn chế muối 4g/ngày."}, {"code": "TM02", "name": "Thực đơn TM02 (ít dầu mỡ)", "stats": "Chế độ ít dầu mỡ", "note": "Giảm chất béo/dầu mỡ trong chế biến theo chỉ định."}, {"code": "TM03", "name": "Thực đơn TM03 (ít dầu mỡ)", "stats": "Chế độ ít dầu mỡ", "note": "Chế độ ăn ít dầu mỡ phù hợp tình trạng bệnh lý."}, {"code": "TM04", "name": "Thực đơn TM04 (tăng Triglycerid)", "stats": "E: 1300–1400 kcal | L: 15–20g", "note": "Giảm lipid tối ưu cho bệnh nhân tăng Triglycerid."}, {"code": "TM05", "name": "Thực đơn TM05 (kháng Vitamin K)", "stats": "E: 1500–1600 kcal | Vit K: ~150mcg", "note": "Kiểm soát rau giàu Vitamin K ổn định cho bệnh nhân dùng thuốc kháng Vitamin K."}, {"code": "TN01", "name": "Thực đơn TN01", "stats": "Chế độ bệnh lý thận", "note": "Không ăn rau muống, rau giền, rau khoai lang; muối 5g/ngày; dầu 30ml/ngày."}, {"code": "TN02", "name": "Thực đơn TN02 (cải tiến từ 05/8/2026)", "stats": "Chế độ bệnh lý thận (cải tiến 05/8/2026)", "note": "Không ăn rau muống, rau giền, rau khoai lang; muối 5g/ngày; dầu 30ml/ngày."}, {"code": "TN03", "name": "Thực đơn TN03", "stats": "E: 1600–1700 kcal | P: 40–45g | Kali: 780–785mg", "note": "Kiểm soát đạm và kali; không ăn rau muống, rau giền, rau khoai lang; muối 5g/ngày; dầu 30ml/ngày."}, {"code": "TN04", "name": "Thực đơn TN04", "stats": "E: 1500–1600 kcal | P: 40–45g", "note": "Kiểm soát đạm; không ăn rau muống, rau giền, rau khoai lang; muối 5g/ngày; dầu 30ml/ngày."}, {"code": "TN05A", "name": "Thực đơn Súp TN05A (đóng cốc - 6 bữa x 300ml)", "stats": "NL: ~1800 kcal | P: 46g | L: 78g | G: 230g", "note": "Có bột Amylase hóa lỏng; 6 bữa x 300ml đóng cốc."}, {"code": "TN05B", "name": "Thực đơn Súp TN05B (đóng túi - 6 bữa x 300ml)", "stats": "NL: ~1800 kcal | P: 46g | L: 78g | G: 230g", "note": "Có bột Amylase hóa lỏng; 6 bữa x 300ml đóng túi."}, {"code": "TN06A", "name": "Thực đơn Súp TN06A (đóng cốc - 6 bữa x 100ml)", "stats": "NL: ~600 kcal | P: ~15g | L: ~26g | G: ~76g", "note": "Có bột Amylase hóa lỏng; 6 bữa x 100ml đóng cốc."}, {"code": "TN06B", "name": "Thực đơn Súp TN06B (đóng túi - 6 bữa x 100ml)", "stats": "NL: ~600 kcal | P: ~15g | L: ~26g | G: ~76g", "note": "Có bột Amylase hóa lỏng; 6 bữa x 100ml đóng túi."}, {"code": "UT01", "name": "Thực đơn UT01", "stats": "E: 1600–1700 kcal | P: 80–85g | L: 40–45g | G: 230–240g", "note": "Không ăn xôi, trứng, đậu phụ, lạc, cải bắp, cải thảo, rau cần, súp lơ, bí ngô. Dầu 25–30ml/ngày."}];
+
+  const NUTRITION_CATALOG = [{"code": "Amiparem 10%", "group": "Dịch truyền TM - Acid amin thiết yếu", "stats": "Chai 200ml (80 kcal, 20g Aa) / 500ml (200 kcal, 50g Aa)", "note": "Truyền TMTT 400–800ml/ngày hoặc TM ngoại biên 200–400ml/lần (100ml > 60 phút, ~33 giọt/phút)."}, {"code": "Aminoplasma 10% (hoặc 5%)", "group": "Dịch truyền TM - Acid amin & điện giải", "stats": "250/500/1000ml (10% = 100/200/400 kcal; 25/50/100g Aa)", "note": "Tối đa người lớn 20ml/kg/24h, tốc độ tối đa 1ml/kg/h."}, {"code": "Amigold 8.5% / 10%", "group": "Dịch truyền TM - Acid amin & điện giải", "stats": "Túi 250ml / 500ml (10%: 250ml = 100 kcal, 25g Aa; 500ml = 200 kcal, 50g Aa)", "note": "Truyền TM chậm 10–20ml/kg/24h, tối đa 40ml/kg/24h, tốc độ tối đa 1ml/kg/h."}, {"code": "Aminosteril 10%", "group": "Dịch truyền TM - Acid amin", "stats": "Chai 250ml (100 kcal, 25g Aa) / 500ml (200 kcal, 50g Aa)", "note": "Truyền TM, tối đa người lớn 20ml/kg/24h, tốc độ tối đa 1ml/kg/h."}, {"code": "Alvesin 40", "group": "Dịch truyền TM - Acid amin & điện giải", "stats": "Chai 250ml (40 kcal, 10g Aa) / 500ml (80 kcal, 20g Aa)", "note": "Truyền TM chậm, tối đa người lớn 25ml/kg/24h (dị hóa 50ml/kg/24h)."}, {"code": "Vaminolact", "group": "Dịch truyền TM - Acid amin", "stats": "Chai 100ml (24 kcal, 6.5g Aa) / 500ml (120 kcal, 32.5g Aa)", "note": "Dùng cho trẻ nhỏ, sơ sinh, nhi khoa theo cân nặng."}, {"code": "Kidmin 7.2%", "group": "Dịch truyền TM - Suy giảm chức năng thận", "stats": "Chai 200ml (58 kcal, 14.4g Aa, 45.8% aa nhánh, 580 mOsm/L)", "note": "Truyền TM ngoại vi, tốc độ 100ml/60 phút."}, {"code": "Nephrosteril", "group": "Dịch truyền TM - Suy giảm chức năng thận", "stats": "Chai 250ml (70 kcal, 17.5g Aa) / 500ml (140 kcal, 35g Aa)", "note": "Không lọc máu 7ml/kg/24h; lọc máu 14ml/kg/24h; tối đa 1.5g aa/kg/24h, tốc độ tối đa 1ml/phút."}, {"code": "Neoamiyu 6.1%", "group": "Dịch truyền TM - Suy giảm chức năng thận", "stats": "Túi 200ml (50 kcal, 12.2g Aa)", "note": "STM mạn TMNV 200ml/24h (2–3h); STM cấp hoặc nuôi dưỡng toàn phần TMTT 400ml/24h."}, {"code": "Nephgold 5.4%", "group": "Dịch truyền TM - Suy giảm chức năng thận (ít điện giải)", "stats": "Túi 250ml", "note": "Dùng cho bệnh nhân suy giảm chức năng thận, ít điện giải."}, {"code": "Aminoleban 8%", "group": "Dịch truyền TM - Suy giảm chức năng gan", "stats": "Chai 200ml (64 kcal, 16g Aa) / 500ml (160 kcal, 40g Aa)", "note": "Truyền TM ngoại vi 500–1000ml/24h, tốc độ 1.7–2.7ml/phút."}, {"code": "Aminoplasmal Hepa 10%", "group": "Dịch truyền TM - Suy giảm chức năng gan", "stats": "Chai 250/500/1000ml (100/200/400 kcal; 25/50/100g Aa)", "note": "Truyền TMTT 7–10ml/kg/24h, tối đa 15ml/kg/24h, tốc độ 45–75ml/h."}, {"code": "Aminosteril N-Hepa 8%", "group": "Dịch truyền TM - Suy giảm chức năng gan", "stats": "Chai 250ml (80 kcal, 20g Aa) / 500ml (160 kcal, 40g Aa)", "note": "Liều 1–1.25ml/kg, tối đa 18.75ml/kg/24h, tốc độ tối đa 1.25ml/kg/h."}, {"code": "Morihepamin", "group": "Dịch truyền TM - Suy giảm chức năng gan", "stats": "Túi 200/300/500ml (62.8 / 91 / 151.7 kcal)", "note": "Liều thông thường 500ml/24h, thời gian truyền >= 3 giờ."}, {"code": "Celemin Hepa 8% / Hepagold 8%", "group": "Dịch truyền TM - Suy giảm chức năng gan", "stats": "250ml (80 kcal, 20g Aa) / 500ml (160 kcal, 40g Aa)", "note": "Truyền TM ngoại vi/trung tâm theo chỉ định bệnh lý gan."}, {"code": "Lipofundin MCT/LCT 20%/10%", "group": "Dịch truyền TM - Nhóm Lipid", "stats": "100/250/500ml (20%: 190/477/954 kcal; 20/50/100g Lipid)", "note": "Người lớn 5–10ml/kg/ngày; tốc độ tối đa <= 0.75ml/kg/h (loại 20%)."}, {"code": "Lipidem", "group": "Dịch truyền TM - Nhóm Lipid (Omega-3)", "stats": "100/250/500ml (191/477.5/955 kcal; 20/50/100g Lipid)", "note": "Người lớn 5–10ml/kg/ngày; tốc độ tối đa 0.75ml/kg/h."}, {"code": "Smoflipid 20%", "group": "Dịch truyền TM - Nhóm Lipid (MCT + Olive + Cá + Đậu tương)", "stats": "100/250/500ml (200/500/1000 kcal; 22/55/110g Lipid)", "note": "Người lớn 5–10ml/kg/ngày; tốc độ 0.63ml/kg/h, tối đa 0.75ml/kg/h."}, {"code": "Clinoleic 20%", "group": "Dịch truyền TM - Nhóm Lipid (Olive + Đậu nành)", "stats": "100/250/350/500/1000ml (200 kcal/100ml, 20g Lipid/100ml)", "note": "Người lớn 5–10ml/kg/ngày; tốc độ tối đa <= 0.75ml/kg/h."}, {"code": "Lipigold 20% injection", "group": "Dịch truyền TM - Nhóm Lipid", "stats": "250ml (500 kcal, 50g Lipid) / 500ml (1000 kcal, 100g Lipid)", "note": "Người lớn <= 25ml/kg/ngày; tăng dần tới 1ml/kg/h nếu dung nạp tốt."}, {"code": "Mg-Tan", "group": "Dịch truyền TM - Hỗn hợp P + L + G + điện giải", "stats": "Túi 960ml (684 kcal: P 23g, L 34g, G 71g) / 1440ml (1026 kcal)", "note": "Truyền TM ngoại vi, tốc độ <= 3.7ml/kg/h."}, {"code": "NuTRIflexLipid Special", "group": "Dịch truyền TM - Hỗn hợp 3 thành phần", "stats": "625/1250/1875/2500ml (1250ml = 1475 kcal: P 72g, L 50g, G 180g)", "note": "TM trung tâm (chủ yếu hồi sức), người lớn 25–40 kcal/kg/ngày, tối đa 1.5ml/kg/h."}, {"code": "Periolimel N4E", "group": "Dịch truyền TM - Hỗn hợp 3 thành phần", "stats": "1000ml (700 kcal: P 25.3g, L 30g, G 75g) / 1500ml (1050 kcal)", "note": "TM trung tâm hoặc ngoại vi, người lớn tối đa 40ml/kg, tốc độ <= 3.2ml/kg/h."}, {"code": "Olimel N9E", "group": "Dịch truyền TM - Hỗn hợp 3 thành phần", "stats": "Túi 1000ml (1070 kcal: P 56.9g, L 40g, G 110g)", "note": "Truyền TM trung tâm (chủ yếu hồi sức), áp lực thẩm thấu 1310 mOsm/L."}, {"code": "NuTRIflexLipid peri", "group": "Dịch truyền TM - Hỗn hợp 3 thành phần", "stats": "1250/1875/2500ml (1250ml = 955 kcal: P 40g, L 50g, G 80g)", "note": "Người lớn tối đa 35ml/kg/ngày, tốc độ tối đa 1.7ml/kg/h."}, {"code": "Combilipid Peri / Kabiven Peripheral", "group": "Dịch truyền TM - Hỗn hợp 3 thành phần ngoại vi", "stats": "Túi 1440ml (~1000 kcal: P ~34g, L 50–51g, G 97–98g) / 1920ml (1400 kcal)", "note": "Truyền TM ngoại vi, người lớn tối đa 40ml/kg/ngày, tốc độ tối đa 2.5–3.7ml/kg/h."}, {"code": "Nutriflex peri / Nutriflex Plus", "group": "Dịch truyền TM - Aa + Glucose", "stats": "Peri 1000ml (480 kcal: P 40g, G 80g) / Plus 1000ml (790 kcal: P 48g, G 150g)", "note": "Peri dùng TM ngoại vi (<= 7 ngày, tối đa 40ml/kg/ngày); Plus dùng TM trung tâm."}, {"code": "OliClinomel N7-1000 E / N4-550 E", "group": "Dịch truyền TM - Túi 3 ngăn", "stats": "N7-1000E: L20% + Aa10% + G40% | N4-550E: L10% + Aa5.5% + G+Ca", "note": "Bóp vỡ vách ngăn trộn đều trước khi truyền; liều glucose khuyên dùng 500–800mg/kg/h."}, {"code": "Cernevit / Tamipool", "group": "Dịch truyền TM - Multivitamin", "stats": "Hộp 10 lọ bột đông khô pha tiêm/truyền", "note": "Người lớn & trẻ > 11 tuổi: 1 ống/ngày, pha trong dung dịch đẳng trương hoặc dịch dinh dưỡng TM."}, {"code": "Sure Prevent Gold (200ml)", "group": "Sữa / Dinh dưỡng đường miệng (ONS)", "stats": "Chai 200ml (~207 kcal kèm chuẩn thực đơn DN1B: P 7g, L 7g, G 29g)", "note": "Dùng uống bổ sung hoặc phát kèm chất làm đặc 3g cho bệnh nhân rối loạn nuốt giai đoạn 1."}, {"code": "Peptizer / Bột MCT 70% / Kaboost", "group": "Sữa / Mô-đun dinh dưỡng đường miệng (ONS)", "stats": "Dùng pha chế độ ăn cao năng lượng / MCT / súp", "note": "Hỗ trợ tăng mật độ năng lượng hoặc chất béo chuỗi trung bình (MCT) theo chỉ định."}, {"code": "Sữa Vinamilk / Fami / Sữa chua / Yakult", "group": "Sữa & chế phẩm sữa trong thực đơn", "stats": "Sữa hộp 110ml/200ml, sữa chua 100g, Yakult 65ml", "note": "Dùng cho bữa phụ/bổ sung vi khuẩn có ích hoặc năng lượng tùy chế độ ăn."}];
+
+  let clsDates = ["Hôm nay", "Ngày trước"];
+  let activeTemplate = 1;
+  let activeLookupTab = "meals";
+  let currentInsertedItems = []; // Danh sách các lần chèn vào Khẩu phần hiện tại
+  let planInsertedItems = [];    // Danh sách các lần chèn vào Hướng điều trị tiếp
+  let manualEPOverride = false;
+
+  let lastAutoEval = {
+    bmiText: "",
+    weightLossText: "",
+    glimDiag: "",
+    glimFullConclusion: "",
+    nrsSummary: "",
+    refeedingRisk: "Nguy cơ thấp hội chứng nuôi ăn lại",
+    refeedingShort: "Nguy cơ thấp hội chứng nuôi ăn lại"
+  };
+
+  let followupList = JSON.parse(localStorage.getItem("hc_followup_v2") || "[]");
+  let generalConsultList = JSON.parse(localStorage.getItem("hc_general_consult_v2") || "[]");
+
+  // Trích xuất giá trị E (kcal) và P (g) từ chuỗi stats của danh mục Mục 3
+  function extractEPFromStats(statsStr) {
+    const s = String(statsStr || "");
+    let eMin = 0, eMax = 0, pMin = 0, pMax = 0;
+
+    // Bắt E: xxx–yyy kcal hoặc NL: xxx–yyy kcal hoặc (xxx kcal
+    const eRangeMatch = s.match(/(?:E|NL)\s*:\s*~?\s*(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*kcal/i);
+    if (eRangeMatch) {
+      eMin = parseFloat(eRangeMatch[1]);
+      eMax = parseFloat(eRangeMatch[2]);
+    } else {
+      const eSingleMatch = s.match(/(?:(?:E|NL)\s*:\s*~?\s*|[\(\s])(\d+(?:\.\d+)?)\s*kcal/i);
+      if (eSingleMatch) {
+        eMin = eMax = parseFloat(eSingleMatch[1]);
+      }
+    }
+
+    // Bắt P: xxx–yyy g hoặc xxg Aa
+    const pRangeMatch = s.match(/P\s*:\s*~?\s*(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)\s*g/i);
+    if (pRangeMatch) {
+      pMin = parseFloat(pRangeMatch[1]);
+      pMax = parseFloat(pRangeMatch[2]);
+    } else {
+      const pSingleMatch = s.match(/(?:P\s*:\s*~?\s*(\d+(?:\.\d+)?)\s*g|(\d+(?:\.\d+)?)\s*g\s*Aa)/i);
+      if (pSingleMatch) {
+        const val = parseFloat(pSingleMatch[1] || pSingleMatch[2]);
+        pMin = pMax = val;
+      }
+    }
+
+    const eLabel = eMin > 0 ? (eMin === eMax ? `${roundClean(eMin)} kcal` : `${roundClean(eMin)}–${roundClean(eMax)} kcal`) : "";
+    const pLabel = pMin > 0 ? (pMin === pMax ? `${roundClean(pMin)}g` : `${roundClean(pMin)}–${roundClean(pMax)}g`) : "";
+
+    return { eMin, eMax, pMin, pMax, eLabel, pLabel };
+  }
+
+  function roundClean(num) {
+    return Number.isInteger(num) ? String(num) : String(+num.toFixed(1));
+  }
+
+  function formatCompactEP(ep) {
+    const parts = [];
+    if (ep.eLabel) parts.push(`E: ${ep.eLabel}`);
+    if (ep.pLabel) parts.push(`P: ${ep.pLabel}`);
+    return parts.join(" | ");
+  }
+
+  function getItemDisplayTitle(it) {
+    // Hiển thị tên chế độ ăn hoặc tên sản phẩm dịch truyền/thuốc gọn rõ
+    if (it.group) {
+      return it.code;
+    }
+    return it.name || it.code;
+  }
+
+  function initDepartments() {
+    const box = document.getElementById("deptContainer");
+    box.innerHTML = DEPARTMENTS.map((d, i) => `
+      <label class="radio-chip">
+        <input type="radio" name="khoaChon" value="${escapeAttr(d)}" id="dept_${i}" onchange="syncReportFromInputs(); updateFileNamePreview();" />
+        <span>${escapeHtml(d)}</span>
+      </label>
+    `).join("");
+  }
+
+  function initSymptomsUI() {
+    const box = document.getElementById("symptomsBox");
+    const yesNoItems = [
+      { id: "chanAn", label: "Chán ăn" },
+      { id: "anNgonMieng", label: "Ăn ngon miệng" },
+      { id: "buonNon", label: "Buồn nôn" },
+      { id: "non", label: "Nôn" },
+      { id: "dayBungAnKhongTieu", label: "Đầy bụng, ăn không tiêu" },
+      { id: "oHoi", label: "Ợ hơi" },
+      { id: "nongRatThuongViCo", label: "Nóng rát thượng vị, cổ" },
+      { id: "sot", label: "Sốt" }
+    ];
+
+    let html = `<div style="font-weight:700; font-size:0.84rem; color:#1e293b; margin-bottom:6px;">Triệu chứng lâm sàng &amp; tiêu hóa (tích chọn)</div>`;
+
+    yesNoItems.forEach(item => {
+      html += `
+        <div class="sym-row">
+          <span><strong>${item.label}:</strong></span>
+          <span class="inline-opts">
+            <label class="radio-chip"><input type="radio" name="sym_${item.id}" value="Có" onchange="recalcNutrition('sym')" /> Có</label>
+            <label class="radio-chip"><input type="radio" name="sym_${item.id}" value="Không" onchange="recalcNutrition('sym')" /> Không</label>
+          </span>
+        </div>
+      `;
+    });
+
+    html += `
+      <div class="sym-row">
+        <span><strong>Nuốt:</strong></span>
+        <span class="inline-opts">
+          <label class="radio-chip"><input type="radio" name="sym_nuot" value="Bình thường" onchange="recalcNutrition('sym')" /> Bình thường</label>
+          <label class="radio-chip"><input type="radio" name="sym_nuot" value="Khó" onchange="recalcNutrition('sym')" /> Khó</label>
+        </span>
+      </div>
+
+      <div class="sym-row">
+        <span><strong>Đại tiện:</strong></span>
+        <span class="inline-opts">
+          <label class="radio-chip"><input type="radio" name="sym_daiTien" value="Bình thường" onchange="recalcNutrition('sym')" /> Bình thường</label>
+          <label class="radio-chip"><input type="radio" name="sym_daiTien" value="Táo" onchange="recalcNutrition('sym')" /> Táo</label>
+          <label class="radio-chip"><input type="radio" name="sym_daiTien" value="Phân lỏng" onchange="recalcNutrition('sym')" /> Phân lỏng</label>
+          <label class="radio-chip"><input type="radio" name="sym_daiTien" value="Phân nát" onchange="recalcNutrition('sym')" /> Phân nát</label>
+          <label class="radio-chip"><input type="radio" name="sym_daiTien" value="Phân đen" onchange="recalcNutrition('sym')" /> Phân đen</label>
+          <span style="font-size:0.8rem;">Ngày</span>
+          <input type="text" id="daiTienSoLan" class="mini-input" placeholder="... lần" oninput="syncReportFromInputs()" />
+          <span style="font-size:0.8rem;">lần</span>
+        </span>
+      </div>
+
+      <div class="sym-row">
+        <span><strong>Tiểu tiện:</strong></span>
+        <span class="inline-opts">
+          <label class="radio-chip"><input type="radio" name="sym_tieuTien" value="Bình thường" onchange="syncReportFromInputs()" /> Bình thường</label>
+          <label class="radio-chip"><input type="radio" name="sym_tieuTien" value="Qua sonde" onchange="syncReportFromInputs()" /> Qua sonde</label>
+          <label class="radio-chip"><input type="radio" name="sym_tieuTien" value="Đóng bỉm" onchange="syncReportFromInputs()" /> Đóng bỉm</label>
+          <span style="font-size:0.8rem;">Số lượng</span>
+          <input type="text" id="tieuTienSoLuong" class="mini-input" placeholder="... ml" oninput="syncReportFromInputs()" />
+          <span style="font-size:0.8rem;">ml</span>
+        </span>
+      </div>
+
+      <div class="sym-row">
+        <span><strong>Tri giác / Thở máy:</strong></span>
+        <span class="inline-opts">
+          <label class="radio-chip"><input type="radio" name="sym_triGiac" value="Tỉnh" onchange="syncReportFromInputs()" /> Tỉnh</label>
+          <label class="radio-chip"><input type="radio" name="sym_triGiac" value="Hôn mê" onchange="syncReportFromInputs()" /> Hôn mê</label>
+          <label class="radio-chip"><input type="radio" name="sym_triGiac" value="An thần thở máy" onchange="syncReportFromInputs()" /> An thần thở máy</label>
+        </span>
+      </div>
+
+      <div class="sym-row">
+        <span><strong>Tiếp xúc:</strong></span>
+        <span class="inline-opts">
+          <label class="radio-chip"><input type="radio" name="sym_tiepXuc" value="Tiếp xúc tốt" onchange="syncReportFromInputs()" /> Tiếp xúc tốt</label>
+          <label class="radio-chip"><input type="radio" name="sym_tiepXuc" value="Tiếp xúc chậm" onchange="syncReportFromInputs()" /> Tiếp xúc chậm</label>
+          <label class="radio-chip"><input type="radio" name="sym_tiepXuc" value="Tiếp xúc khó" onchange="syncReportFromInputs()" /> Tiếp xúc khó</label>
+        </span>
+      </div>
+
+      <div class="sym-row">
+        <span><strong>Da:</strong></span>
+        <span class="inline-opts">
+          <label class="radio-chip"><input type="radio" name="sym_da" value="Da bình thường" onchange="syncReportFromInputs()" /> Bình thường</label>
+          <label class="radio-chip"><input type="radio" name="sym_da" value="Da xanh" onchange="syncReportFromInputs()" /> Xanh</label>
+        </span>
+      </div>
+
+      <div class="sym-row">
+        <span><strong>Củng mạc mắt:</strong></span>
+        <span class="inline-opts">
+          <label class="radio-chip"><input type="radio" name="sym_cungMac" value="Củng mạc mắt bình thường" onchange="syncReportFromInputs()" /> Bình thường</label>
+          <label class="radio-chip"><input type="radio" name="sym_cungMac" value="Củng mạc mắt vàng" onchange="syncReportFromInputs()" /> Vàng</label>
+        </span>
+      </div>
+
+      <div class="sym-row">
+        <span><strong>Niêm mạc:</strong></span>
+        <span class="inline-opts">
+          <label class="radio-chip"><input type="radio" name="sym_niemMac" value="Niêm mạc bình thường" onchange="syncReportFromInputs()" /> Bình thường</label>
+          <label class="radio-chip"><input type="radio" name="sym_niemMac" value="Niêm mạc nhợt" onchange="syncReportFromInputs()" /> Nhợt</label>
+        </span>
+      </div>
+
+      <div class="sym-row">
+        <span><strong>Phù:</strong></span>
+        <span class="inline-opts">
+          <label class="radio-chip"><input type="radio" name="sym_phu" value="Không phù" onchange="syncReportFromInputs()" /> Không</label>
+          <label class="radio-chip"><input type="radio" name="sym_phu" value="Phù nhẹ" onchange="syncReportFromInputs()" /> Nhẹ</label>
+          <label class="radio-chip"><input type="radio" name="sym_phu" value="Phù vừa" onchange="syncReportFromInputs()" /> Vừa</label>
+          <label class="radio-chip"><input type="radio" name="sym_phu" value="Phù toàn thân" onchange="syncReportFromInputs()" /> Toàn thân</label>
+        </span>
+      </div>
+
+      <div class="sym-row">
+        <span><strong>Teo cơ mất lớp mỡ dưới da:</strong></span>
+        <span class="inline-opts">
+          <label class="radio-chip"><input type="radio" name="sym_teoCo" value="Không teo cơ mất lớp mỡ dưới da" onchange="recalcNutrition('sym')" /> Không</label>
+          <label class="radio-chip"><input type="radio" name="sym_teoCo" value="Teo cơ mất lớp mỡ dưới da nhẹ, vừa" onchange="recalcNutrition('sym')" /> Nhẹ, vừa</label>
+          <label class="radio-chip"><input type="radio" name="sym_teoCo" value="Teo cơ mất lớp mỡ dưới da nặng" onchange="recalcNutrition('sym')" /> Nặng</label>
+        </span>
+      </div>
+    `;
+
+    box.innerHTML = html;
+  }
+
+  function renderClsInputTable() {
+    const tbl = document.getElementById("clsInputTable");
+    const existingVals = {};
+    tbl.querySelectorAll("input[data-field]").forEach(inp => {
+      existingVals[`${inp.dataset.field}__${inp.dataset.col}`] = inp.value;
+    });
+    tbl.querySelectorAll("input[data-datecol]").forEach(inp => {
+      clsDates[parseInt(inp.dataset.datecol, 10)] = inp.value;
+    });
+
+    let thead = `<tr><th>Chỉ số CLS</th>` + clsDates.map((d, idx) => `
+      <th>
+        <input type="text" data-datecol="${idx}" value="${escapeAttr(d)}" placeholder="Ngày..." oninput="clsDates[${idx}]=this.value; syncReportFromInputs();" />
+      </th>
+    `).join("") + `</tr>`;
+
+    let tbody = CLS_FIELDS.map(field => {
+      const cells = clsDates.map((_, colIdx) => {
+        const val = existingVals[`${field}__${colIdx}`] || "";
+        return `<td><input type="text" data-field="${escapeAttr(field)}" data-col="${colIdx}" value="${escapeAttr(val)}" oninput="recalcNutrition('cls')" /></td>`;
+      }).join("");
+      return `<tr><td><strong>${escapeHtml(field)}</strong></td>${cells}</tr>`;
+    }).join("");
+
+    tbl.innerHTML = `<thead>${thead}</thead><tbody>${tbody}</tbody>`;
+  }
+
+  function addClsDateColumn() {
+    clsDates.push(`Ngày ${clsDates.length + 1}`);
+    renderClsInputTable();
+    syncReportFromInputs();
+  }
+
+  function getClsMatrix() {
+    const headers = [...clsDates];
+    const rows = CLS_FIELDS.map(field => {
+      const vals = headers.map((_, colIdx) => {
+        const inp = document.querySelector(`#clsInputTable input[data-field="${CSS.escape(field)}"][data-col="${colIdx}"]`);
+        return inp ? inp.value.trim() : "";
+      });
+      return { field, vals };
+    });
+    return { headers, rows };
+  }
+
+  function getRadioVal(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : "";
+  }
+
+  function getMealLossText() {
+    const r = getRadioVal("luongAnGiam");
+    const custom = document.getElementById("luongAnGiamKhac").value.trim();
+    if (r === "custom") return custom;
+    return r || custom;
+  }
+
+  function getMealLossPeriodText() {
+    const r = getRadioVal("khoangTGAnGiam");
+    const custom = document.getElementById("khoangTGAnGiamKhac").value.trim();
+    if (r === "custom") return custom;
+    return r || custom;
+  }
+
+  function recalcNutrition(source) {
+    const wEl = document.getElementById("canNangHT");
+    const hEl = document.getElementById("chieuCao");
+    const bmiEl = document.getElementById("bmiVal");
+    const prevWEl = document.getElementById("canNangCu");
+    const lostKgEl = document.getElementById("soKgGiam");
+    const lostPctEl = document.getElementById("phanTramGiam");
+
+    const w = parseFloat(wEl.value);
+    const hCm = parseFloat(hEl.value);
+
+    if (w > 0 && hCm > 0) {
+      const hM = hCm / 100;
+      const bmi = w / (hM * hM);
+      bmiEl.value = bmi.toFixed(2);
+    } else {
+      bmiEl.value = "";
+    }
+
+    let prevW = parseFloat(prevWEl.value);
+    let lostKg = parseFloat(lostKgEl.value);
+    let lostPct = parseFloat(lostPctEl.value);
+
+    if (source === "prevWeight" || source === "weight") {
+      if (!isNaN(prevW) && prevW > 0 && !isNaN(w) && w > 0) {
+        const diff = +(prevW - w).toFixed(1);
+        lostKgEl.value = diff;
+        const pct = +((diff / prevW) * 100).toFixed(1);
+        lostPctEl.value = `${pct}%`;
+      }
+    } else if (source === "lostKg") {
+      if (!isNaN(lostKg) && !isNaN(w) && w > 0) {
+        const calcPrev = +(w + lostKg).toFixed(1);
+        prevWEl.value = calcPrev;
+        if (calcPrev > 0) {
+          const pct = +((lostKg / calcPrev) * 100).toFixed(1);
+          lostPctEl.value = `${pct}%`;
+        }
+      }
+    } else if (source === "lostPct") {
+      if (!isNaN(lostPct) && lostPct < 100 && !isNaN(w) && w > 0) {
+        const calcPrev = +(w / (1 - lostPct / 100)).toFixed(1);
+        prevWEl.value = calcPrev;
+        const diff = +(calcPrev - w).toFixed(1);
+        lostKgEl.value = diff;
+      }
+    }
+
+    evaluateClinicalScores();
+    syncReportFromInputs();
+  }
+
+  // Đánh giá theo tiêu chuẩn GLIM (2 bước: Tiêu chí kiểu hình + Tiêu chí căn nguyên) & Hội chứng nuôi ăn lại (Refeeding Syndrome)
+  function evaluateClinicalScores() {
+    const age = parseFloat(document.getElementById("tuoiBN").value) || 0;
+    const bmi = parseFloat(document.getElementById("bmiVal").value);
+    const w = parseFloat(document.getElementById("canNangHT").value);
+    const pctStr = document.getElementById("phanTramGiam").value.replace("%", "").trim();
+    const lostPct = parseFloat(pctStr);
+    const lossPeriodNum = parseFloat(document.getElementById("thoiGianGiamSo").value);
+    const lossPeriodUnit = getRadioVal("donViThoiGianGiam");
+    const intakeLoss = getMealLossText();
+    const intakeLossPeriod = getMealLossPeriodText();
+    const diagSeverity = getRadioVal("tinhTrangBenhLy");
+    const kcalStr = (document.getElementById("kpNangLuong").value || "").match(/\d+(?:\.\d+)?/);
+    const kcalVal = kcalStr ? parseFloat(kcalStr[0]) : NaN;
+    const teoCo = getRadioVal("sym_teoCo");
+
+    // Kiểm tra xét nghiệm Na/K, Magie/Phosphor, CRP ở cột hôm nay
+    const { rows } = getClsMatrix();
+    const getLatestCls = (name) => {
+      const r = rows.find(x => x.field === name);
+      if (!r) return "";
+      return r.vals.find(v => v && v.trim() !== "") || "";
+    };
+    const crpVal = parseFloat((getLatestCls("CRP") || "").replace(",", "."));
+    const naKText = getLatestCls("Na/K");
+    const mgPText = getLatestCls("Magie/Phosphor");
+
+    let monthsLost = null;
+    if (!isNaN(lossPeriodNum) && lossPeriodNum > 0) {
+      monthsLost = lossPeriodUnit === "ngày" ? lossPeriodNum / 30 : lossPeriodNum;
+    }
+
+    // 1. Tiêu chí kiểu hình GLIM (Phenotypic criteria)
+    const phenoReasons = [];
+    let hasPheno = false;
+    let severePheno = false;
+
+    // 1a. Sụt cân ngoài ý muốn
+    if (!isNaN(lostPct) && lostPct > 0) {
+      if (monthsLost === null || monthsLost <= 6) {
+        if (lostPct > 10) {
+          hasPheno = true; severePheno = true;
+          phenoReasons.push(`sụt cân nặng ${lostPct}%${monthsLost !== null ? ` trong ${lossPeriodNum} ${lossPeriodUnit}` : ""}`);
+        } else if (lostPct > 5) {
+          hasPheno = true;
+          phenoReasons.push(`sụt cân ${lostPct}%${monthsLost !== null ? ` trong ${lossPeriodNum} ${lossPeriodUnit}` : ""}`);
+        }
+      } else {
+        if (lostPct > 20) {
+          hasPheno = true; severePheno = true;
+          phenoReasons.push(`sụt cân nặng ${lostPct}% (>6 tháng)`);
+        } else if (lostPct > 10) {
+          hasPheno = true;
+          phenoReasons.push(`sụt cân ${lostPct}% (>6 tháng)`);
+        }
+      }
+    }
+
+    // 1b. BMI thấp theo tuổi (GLIM: <20 nếu <70 tuổi, <22 nếu >=70 tuổi; nặng <18.5 nếu <70 tuổi, <20 nếu >=70 tuổi)
+    if (!isNaN(bmi) && bmi > 0) {
+      if (age >= 70) {
+        if (bmi < 20) {
+          hasPheno = true; severePheno = true;
+          phenoReasons.push(`BMI thấp nặng ${bmi.toFixed(1)} kg/m² (≥70 tuổi)`);
+        } else if (bmi < 22) {
+          hasPheno = true;
+          phenoReasons.push(`BMI thấp ${bmi.toFixed(1)} kg/m² (≥70 tuổi)`);
+        }
+      } else {
+        if (bmi < 18.5) {
+          hasPheno = true; severePheno = true;
+          phenoReasons.push(`BMI thấp nặng ${bmi.toFixed(1)} kg/m² (<70 tuổi)`);
+        } else if (bmi < 20) {
+          hasPheno = true;
+          phenoReasons.push(`BMI thấp ${bmi.toFixed(1)} kg/m² (<70 tuổi)`);
+        }
+      }
+    }
+
+    // 1c. Giảm khối cơ
+    if (teoCo.includes("nặng")) {
+      hasPheno = true; severePheno = true;
+      phenoReasons.push("giảm khối cơ/mỡ dưới da nặng");
+    } else if (teoCo.includes("nhẹ, vừa")) {
+      hasPheno = true;
+      phenoReasons.push("giảm khối cơ/mỡ dưới da nhẹ-vừa");
+    }
+
+    // 2. Tiêu chí căn nguyên GLIM (Etiologic criteria)
+    const etioReasons = [];
+    let hasEtio = false;
+
+    const hasGiSymptoms = ["sym_chanAn", "sym_buonNon", "sym_non", "sym_dayBungAnKhongTieu"].some(k => getRadioVal(k) === "Có")
+      || getRadioVal("sym_nuot") === "Khó"
+      || ["Phân lỏng", "Phân nát"].includes(getRadioVal("sym_daiTien"));
+
+    if (intakeLoss.includes("50–75") || intakeLoss.includes("25–50") || (intakeLoss && !intakeLoss.includes("0–25"))) {
+      hasEtio = true;
+      etioReasons.push(`giảm khẩu phần ăn ${intakeLoss}${intakeLossPeriod ? ` (${intakeLossPeriod})` : ""}`);
+    } else if (hasGiSymptoms) {
+      hasEtio = true;
+      etioReasons.push("triệu chứng tiêu hóa ảnh hưởng hấp thu/ăn uống");
+    }
+
+    if (diagSeverity && diagSeverity !== "Bình thường") {
+      hasEtio = true;
+      etioReasons.push(`gánh nặng bệnh lý/viêm (${diagSeverity.split("(")[0].trim()})`);
+    } else if (!isNaN(crpVal) && crpVal > 5) {
+      hasEtio = true;
+      etioReasons.push(`viêm (CRP ${crpVal})`);
+    }
+
+    let glimDiag = "Tình trạng dinh dưỡng bình thường (chưa đủ tiêu chuẩn suy dinh dưỡng theo GLIM)";
+    let glimShort = "Tình trạng dinh dưỡng bình thường";
+    if (hasPheno && hasEtio) {
+      const stageText = severePheno ? "Suy dinh dưỡng mức độ nặng (Giai đoạn 2 - GLIM)" : "Suy dinh dưỡng mức độ vừa (Giai đoạn 1 - GLIM)";
+      const detailParts = [...phenoReasons, ...etioReasons].join(", ");
+      glimShort = stageText;
+      glimDiag = `${stageText}${detailParts ? ` [${detailParts}]` : ""}`;
+    } else if (hasPheno || hasEtio) {
+      const partial = [...phenoReasons, ...etioReasons].join(", ");
+      glimShort = "Nguy cơ suy dinh dưỡng (chưa đủ đồng thời tiêu chí kiểu hình & căn nguyên GLIM)";
+      glimDiag = `${glimShort}${partial ? ` [${partial}]` : ""}`;
+    }
+
+    // Điểm NRS 2002 ước lượng
+    let nutScore = 0;
+    if ((!isNaN(bmi) && bmi < 20.5) || (!isNaN(lostPct) && lostPct >= 5) || intakeLoss.includes("50–75")) {
+      nutScore = Math.max(nutScore, 2);
+    } else if (intakeLoss.includes("25–50")) {
+      nutScore = Math.max(nutScore, 1);
+    }
+
+    let sevScore = 0;
+    if (diagSeverity.startsWith("Nặng")) sevScore = 3;
+    else if (diagSeverity.startsWith("Trung bình")) sevScore = 2;
+    else if (diagSeverity.startsWith("Nhẹ")) sevScore = 1;
+
+    const ageBonus = age >= 70 ? 1 : 0;
+    const totalNrs = nutScore + sevScore + ageBonus;
+    const nrsSummary = `NRS 2002: ${totalNrs} điểm (Dinh dưỡng ${nutScore} + Bệnh lý ${sevScore}${ageBonus ? " + Tuổi ≥70 (1)" : ""})`;
+
+    // 3. Đánh giá nguy cơ Hội chứng nuôi ăn lại (Refeeding Syndrome - ASPEN/NICE)
+    const rfReasons = [];
+    let rfHigh = false;
+    let rfMod = false;
+
+    if (!isNaN(bmi) && bmi < 16) {
+      rfHigh = true; rfReasons.push(`BMI < 16 (${bmi.toFixed(1)})`);
+    } else if (!isNaN(bmi) && bmi < 18.5) {
+      rfMod = true; rfReasons.push(`BMI < 18.5 (${bmi.toFixed(1)})`);
+    }
+
+    if (!isNaN(lostPct) && lostPct > 15) {
+      rfHigh = true; rfReasons.push(`sụt cân > 15% (${lostPct}%)`);
+    } else if (!isNaN(lostPct) && lostPct >= 10) {
+      rfMod = true; rfReasons.push(`sụt cân ≥ 10% (${lostPct}%)`);
+    }
+
+    if (!isNaN(kcalVal) && w > 0) {
+      const kcalPerKg = kcalVal / w;
+      if (kcalPerKg < 10) {
+        rfHigh = true; rfReasons.push(`năng lượng ăn vào rất thấp (${kcalPerKg.toFixed(1)} kcal/kg)`);
+      } else if (kcalPerKg < 15) {
+        rfMod = true; rfReasons.push(`năng lượng ăn vào thấp (${kcalPerKg.toFixed(1)} kcal/kg)`);
+      }
+    }
+    if (intakeLoss.includes("50–75")) {
+      rfMod = true; rfReasons.push(`giảm ăn ${intakeLoss}`);
+    }
+
+    // Kiểm tra hạ K, P, Mg trước nuôi ăn nếu có nhập
+    const checkLowElectrolyte = (txt, threshold) => {
+      if (!txt) return false;
+      const nums = txt.split(/[\/,;|\s]+/).map(v => parseFloat(v.replace(",", "."))).filter(n => !isNaN(n));
+      return nums.some(n => n > 0 && n < threshold);
+    };
+    if (checkLowElectrolyte(naKText, 3.5)) {
+      rfHigh = true; rfReasons.push("hạ Kali máu trước nuôi ăn");
+    }
+    if (checkLowElectrolyte(mgPText, 0.8)) {
+      rfHigh = true; rfReasons.push("hạ Phosphor/Magie trước nuôi ăn");
+    }
+
+    let refeedingRisk = "Nguy cơ thấp hội chứng nuôi ăn lại";
+    if (rfHigh) {
+      refeedingRisk = `Nguy cơ cao hội chứng nuôi ăn lại (${rfReasons.join(", ")}) — khởi đầu năng lượng thấp 5–10 kcal/kg/ngày, bổ sung Vitamin B1 và theo dõi sát K, P, Mg`;
+    } else if (rfMod) {
+      refeedingRisk = `Nguy cơ trung bình hội chứng nuôi ăn lại (${rfReasons.join(", ")}) — tăng năng lượng từ từ 10–15 kcal/kg/ngày, theo dõi điện giải & Phosphor`;
+    }
+
+    const glimFullConclusion = `${glimDiag}. ${refeedingRisk}.`;
+
+    lastAutoEval = {
+      bmiText: bmiEl.value,
+      glimShort,
+      glimDiag,
+      glimFullConclusion,
+      nrsSummary,
+      refeedingRisk
+    };
+
+    document.getElementById("autoEvalSummary").innerHTML = `
+      <div><strong>Chẩn đoán dinh dưỡng (GLIM):</strong> ${escapeHtml(glimDiag)} • <span>${escapeHtml(nrsSummary)}</span></div>
+      <div style="margin-top:3px;"><strong>Hội chứng nuôi ăn lại:</strong> ${escapeHtml(refeedingRisk)}</div>
+    `;
+  }
+
+  // Tạo chuỗi khẩu phần hiện tại rút gọn cho Biên bản: chỉ Tên chế độ ăn / sản phẩm + E và P
+  function getReportCurrentIntakeText() {
+    const manualText = document.getElementById("khauPhanHienTai").value.trim();
+    const insertedSummary = currentInsertedItems.map(item => {
+      const epShort = formatCompactEP(item.ep);
+      return epShort ? `${item.title} (${epShort})` : item.title;
+    }).join(" + ");
+
+    const combined = [manualText, insertedSummary].filter(Boolean).join(" + ");
+    return combined;
+  }
+
+  // Tạo chuỗi hướng điều trị chế độ ăn / dinh dưỡng từ danh sách chèn Mục 3 + tự nhập
+  function getReportPlanDietText() {
+    const manualPlan = document.getElementById("huongDieuTriCheDoAn").value.trim();
+    const insertedPlan = planInsertedItems.map(item => {
+      const epShort = formatCompactEP(item.ep);
+      return epShort ? `${item.title} (${epShort})` : item.title;
+    }).join(" + ");
+    return [insertedPlan, manualPlan].filter(Boolean).join("; ");
+  }
+
+  function buildExamBulletsHtml() {
+    const lines = [];
+
+    const triGiac = getRadioVal("sym_triGiac");
+    const tiepXuc = getRadioVal("sym_tiepXuc");
+    const da = getRadioVal("sym_da");
+    const cungMac = getRadioVal("sym_cungMac");
+    const niemMac = getRadioVal("sym_niemMac");
+    const sot = getRadioVal("sym_sot");
+
+    const mentalParts = [triGiac, tiepXuc, da, cungMac, niemMac, sot ? (sot === "Có" ? "Sốt" : "Không sốt") : ""].filter(Boolean);
+    if (mentalParts.length) {
+      lines.push(`<div>- Tinh thần, da niêm mạc: ${escapeHtml(mentalParts.join(", "))}</div>`);
+    }
+
+    const phu = getRadioVal("sym_phu");
+    if (phu) {
+      lines.push(`<div>- Phù: ${escapeHtml(phu)}</div>`);
+    }
+
+    const teoCo = getRadioVal("sym_teoCo");
+    if (teoCo) {
+      lines.push(`<div>- Teo cơ mất lớp mỡ dưới da: ${escapeHtml(teoCo)}</div>`);
+    }
+
+    const digestParts = [];
+    const chanAn = getRadioVal("sym_chanAn");
+    const anNgon = getRadioVal("sym_anNgonMieng");
+    const nuot = getRadioVal("sym_nuot");
+    const buonNon = getRadioVal("sym_buonNon");
+    const non = getRadioVal("sym_non");
+    const dayBung = getRadioVal("sym_dayBungAnKhongTieu");
+    const oHoi = getRadioVal("sym_oHoi");
+    const nongRat = getRadioVal("sym_nongRatThuongViCo");
+
+    if (chanAn) digestParts.push(`Chán ăn: ${chanAn}`);
+    if (anNgon) digestParts.push(`Ăn ngon miệng: ${anNgon}`);
+    if (nuot) digestParts.push(`Nuốt ${nuot.toLowerCase()}`);
+    if (buonNon) digestParts.push(`Buồn nôn: ${buonNon}`);
+    if (non) digestParts.push(`Nôn: ${non}`);
+    if (dayBung) digestParts.push(`Đầy bụng, ăn không tiêu: ${dayBung}`);
+    if (oHoi) digestParts.push(`Ợ hơi: ${oHoi}`);
+    if (nongRat) digestParts.push(`Nóng rát thượng vị, cổ: ${nongRat}`);
+
+    const daiTien = getRadioVal("sym_daiTien");
+    const daiTienLan = document.getElementById("daiTienSoLan").value.trim();
+    if (daiTien || daiTienLan) {
+      digestParts.push(`Đại tiện: ${daiTien || "..."}${daiTienLan ? `, ngày ${daiTienLan} lần` : ""}`);
+    }
+
+    const tieuTien = getRadioVal("sym_tieuTien");
+    const tieuTienMl = document.getElementById("tieuTienSoLuong").value.trim();
+    if (tieuTien || tieuTienMl) {
+      digestParts.push(`Tiểu tiện: ${tieuTien || "..."}${tieuTienMl ? `, SL ${tieuTienMl} ml` : ""}`);
+    }
+
+    if (digestParts.length) {
+      lines.push(`<div>- Đại tiện, tiểu tiện, triệu chứng tiêu hóa: ${escapeHtml(digestParts.join("; "))}</div>`);
+    }
+
+    const w = document.getElementById("canNangHT").value.trim();
+    const h = document.getElementById("chieuCao").value.trim();
+    const bmi = document.getElementById("bmiVal").value.trim();
+    if (w || h || bmi) {
+      lines.push(`<div>- Cân nặng chiều cao BMI: Cân nặng hiện tại ${escapeHtml(w || "...")} kg; Chiều cao ${escapeHtml(h || "...")} cm; BMI: ${escapeHtml(bmi || "...")} kg/m²</div>`);
+    }
+
+    const prevW = document.getElementById("canNangCu").value.trim();
+    if (prevW) {
+      lines.push(`<div>- Cân nặng trước đây: ${escapeHtml(prevW)} kg</div>`);
+    }
+
+    const lostKg = document.getElementById("soKgGiam").value.trim();
+    const lostPct = document.getElementById("phanTramGiam").value.trim();
+    const tgSo = document.getElementById("thoiGianGiamSo").value.trim();
+    const tgDonVi = getRadioVal("donViThoiGianGiam");
+    if (lostKg || lostPct || tgSo || tgDonVi) {
+      lines.push(`<div>- Giảm ${escapeHtml(lostKg || "...")} kg (${escapeHtml(lostPct || "...%")}) trong ${escapeHtml(tgSo || "...")} ${escapeHtml(tgDonVi || "ngày/tháng")}</div>`);
+    }
+
+    const lossAmt = getMealLossText();
+    const lossPeriod = getMealLossPeriodText();
+    if (lossAmt || lossPeriod) {
+      lines.push(`<div>- Lượng ăn giảm: ${escapeHtml(lossAmt || "...")}${lossPeriod ? ` trong ${escapeHtml(lossPeriod)}` : ""}</div>`);
+    }
+
+    const kpReport = getReportCurrentIntakeText();
+    if (kpReport) {
+      lines.push(`<div>- Khẩu phần hiện tại: ${escapeHtml(kpReport)}</div>`);
+    }
+
+    const eVal = document.getElementById("kpNangLuong").value.trim();
+    const pVal = document.getElementById("kpDam").value.trim();
+    if (eVal || pVal) {
+      lines.push(`<div>- ==&gt; E: ${escapeHtml(eVal || "......")} Kcal, P: ${escapeHtml(pVal || ".........")} g</div>`);
+    }
+
+    return lines.join("");
+  }
+
+  function buildDocClsTableHtml() {
+    const { headers, rows } = getClsMatrix();
+    const extra = document.getElementById("clsExtraNote").value.trim();
+
+    let ths = `<th>Xét nghiệm</th>` + headers.map(h => `<th>${escapeHtml(h || "Ngày")}</th>`).join("");
+    let trs = rows.map(r => {
+      const tds = r.vals.map(v => `<td>${escapeHtml(v)}</td>`).join("");
+      return `<tr><td><strong>${escapeHtml(r.field)}</strong></td>${tds}</tr>`;
+    }).join("");
+
+    let extraRow = extra ? `<tr><td colspan="${headers.length + 1}"><strong>Bổ sung:</strong> ${escapeHtml(extra)}</td></tr>` : "";
+
+    return `
+      <table class="doc-cls-table">
+        <thead><tr>${ths}</tr></thead>
+        <tbody>${trs}${extraRow}</tbody>
+      </table>
+    `;
+  }
+
+  function getDatePartsVN() {
+    const val = document.getElementById("ngayHoiChan").value;
+    const d = val ? new Date(val + "T00:00:00") : new Date();
+    return {
+      day: String(d.getDate()).padStart(2, "0"),
+      month: String(d.getMonth() + 1).padStart(2, "0"),
+      year: String(d.getFullYear())
+    };
+  }
+
+  function syncReportFromInputs(forceOverwrite) {
+    const page = document.getElementById("reportWordPage");
+    const hoTen = document.getElementById("hoTenBN").value.trim() || "....................";
+    const tuoi = document.getElementById("tuoiBN").value.trim() || "....";
+    const gioi = getRadioVal("gioiTinh") || "Nam/Nữ";
+    const khoa = getRadioVal("khoaChon") || "....................";
+    const buong = document.getElementById("maBN_buong").value.trim() || "....................";
+    const coSo = document.getElementById("coSoSelect").value;
+    const { day, month, year } = getDatePartsVN();
+
+    const examHtml = buildExamBulletsHtml() || `<div>(Tích chọn các mục thăm khám phía trên để tự động link vào biên bản)</div>`;
+    const clsTableHtml = buildDocClsTableHtml();
+    const planDietText = getReportPlanDietText();
+
+    if (activeTemplate === 1) {
+      // Sử dụng float:right cho bảng CLS bên phải để văn bản bên trái tự động tràn tiếp xuống khoảng trống phía dưới khung xét nghiệm
+      page.innerHTML = `
+        <div class="doc-header-grid">
+          <div>
+            <div><strong>BỘ Y TẾ</strong></div>
+            <div><strong>BỆNH VIỆN BẠCH MAI CƠ SỞ ${escapeHtml(coSo === "NB" ? "NINH BÌNH" : "HÀ NỘI")}</strong></div>
+            <div>Phòng hội chẩn dinh dưỡng CS ${escapeHtml(coSo === "NB" ? "Ninh Bình" : "Hà Nội")}</div>
+          </div>
+          <div style="text-align:center;">
+            <div><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong></div>
+            <div><strong>Độc lập - Tự do - Hạnh phúc</strong></div>
+          </div>
+        </div>
+
+        <div class="doc-title-center">BIÊN BẢN HỘI CHẨN DINH DƯỠNG</div>
+
+        <table class="doc-meta-table">
+          <tr>
+            <td><strong>Họ và tên:</strong> ${escapeHtml(hoTen)}</td>
+            <td><strong>Tuổi:</strong> ${escapeHtml(tuoi)}</td>
+            <td><strong>Giới tính:</strong> ${escapeHtml(gioi)}</td>
+          </tr>
+          <tr>
+            <td><strong>Khoa:</strong> ${escapeHtml(khoa)}</td>
+            <td colspan="2"><strong>Buồng / Mã BN:</strong> ${escapeHtml(buong)}</td>
+          </tr>
+        </table>
+
+        <div class="m1-flow-wrap">
+          <div class="m1-cls-float">
+            <div style="font-weight:bold; margin-bottom:4px;">Kết quả Cận lâm sàng (tự link):</div>
+            ${clsTableHtml}
+          </div>
+
+          <div><strong>Tóm tắt quá trình diễn biến bệnh, quá trình điều trị và chăm sóc người bệnh:</strong></div>
+          <div>Bệnh nhân ${escapeHtml(hoTen)}, ${escapeHtml(gioi.toLowerCase())}, ${escapeHtml(tuoi)} tuổi</div>
+          <div>Tiền sử: ............................................................</div>
+          <div>Vào viện vì: .......................................................</div>
+          <div>Chẩn đoán: ........................................................</div>
+          <div>Hiện tại điều trị ngày thứ ......</div>
+          <div style="margin-top:4px;"><strong>Khám:</strong></div>
+          <div style="padding-left:6px;">${examHtml}</div>
+
+          <div style="margin-top:8px;"><strong>Kết luận (sau khi đã khám lại và thảo luận):</strong></div>
+          <div>- Chẩn đoán dinh dưỡng (GLIM): ${escapeHtml(lastAutoEval.glimDiag || "Tình trạng dinh dưỡng bình thường")}</div>
+          <div>- ${escapeHtml(lastAutoEval.nrsSummary || "")}</div>
+          <div>- Hội chứng nuôi ăn lại: ${escapeHtml(lastAutoEval.refeedingRisk || "Nguy cơ thấp hội chứng nuôi ăn lại")}</div>
+
+          <div style="margin-top:8px;"><strong>Hướng điều trị tiếp:</strong></div>
+          <div>Nhu cầu dinh dưỡng: ..............................................</div>
+          <div>Đường nuôi dưỡng: ................................................</div>
+          <div>Chế độ ăn: ${planDietText ? escapeHtml(planDietText) : "........................................................"}</div>
+          <div>Dinh dưỡng tĩnh mạch: .............................................</div>
+          <div>Theo dõi: ..........................................................</div>
+          <div>Đề nghị xét nghiệm: ..............................................</div>
+
+          <div class="sig-row">
+            <div class="sig-box">
+              <div><em>Ngày ${escapeHtml(day)} tháng ${escapeHtml(month)} năm ${escapeHtml(year)}</em></div>
+              <div><strong>Bác sỹ hội chẩn</strong></div>
+              <div style="height:44px;"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      const triGiac = getRadioVal("sym_triGiac");
+      const tiepXuc = getRadioVal("sym_tiepXuc");
+      const sot = getRadioVal("sym_sot");
+      const da = getRadioVal("sym_da");
+      const cungMac = getRadioVal("sym_cungMac");
+      const niemMac = getRadioVal("sym_niemMac");
+      const phu = getRadioVal("sym_phu");
+      const teoCo = getRadioVal("sym_teoCo");
+      const w = document.getElementById("canNangHT").value.trim() || "...";
+      const h = document.getElementById("chieuCao").value.trim() || "...";
+      const bmi = document.getElementById("bmiVal").value.trim() || "...";
+      const lostKg = document.getElementById("soKgGiam").value.trim();
+      const lostPct = document.getElementById("phanTramGiam").value.trim();
+      const tgSo = document.getElementById("thoiGianGiamSo").value.trim();
+      const tgDonVi = getRadioVal("donViThoiGianGiam");
+      const kpReport = getReportCurrentIntakeText() || "...";
+      const eVal = document.getElementById("kpNangLuong").value.trim() || "...";
+      const pVal = document.getElementById("kpDam").value.trim() || "...";
+      const lossAmt = getMealLossText();
+      const lossPeriod = getMealLossPeriodText();
+
+      const { headers, rows } = getClsMatrix();
+      const firstColIdx = 0;
+      const clsLines = rows
+        .filter(r => r.vals[firstColIdx])
+        .map(r => `<div>+ ${escapeHtml(r.field)}: ${escapeHtml(r.vals[firstColIdx])}</div>`)
+        .join("") || `<div>+ Nhập chỉ số CLS phía trên để tự link</div>`;
+
+      const digestSummary = [
+        getRadioVal("sym_chanAn") ? `Chán ăn: ${getRadioVal("sym_chanAn")}` : "",
+        getRadioVal("sym_anNgonMieng") ? `Ăn ngon miệng: ${getRadioVal("sym_anNgonMieng")}` : "",
+        getRadioVal("sym_nuot") ? `Nuốt ${getRadioVal("sym_nuot").toLowerCase()}` : "",
+        getRadioVal("sym_daiTien") ? `Đại tiện: ${getRadioVal("sym_daiTien")}` : "",
+        getRadioVal("sym_tieuTien") ? `Tiểu tiện: ${getRadioVal("sym_tieuTien")}` : ""
+      ].filter(Boolean).join(", ") || "Theo dõi tiêu hóa";
+
+      // Mẫu 2: các mục chữ phía dưới viết chữ thường (không in đậm), tự điền chẩn đoán dinh dưỡng GLIM & Refeeding
+      page.innerHTML = `
+        <div class="doc-header-grid">
+          <div>
+            <div><strong>BỘ Y TẾ</strong></div>
+            <div><strong>BỆNH VIỆN BẠCH MAI CƠ SỞ ${escapeHtml(coSo === "NB" ? "NINH BÌNH" : "HÀ NỘI")}</strong></div>
+            <div>Phòng hội chẩn dinh dưỡng CS ${escapeHtml(coSo === "NB" ? "Ninh Bình" : "Hà Nội")}</div>
+          </div>
+          <div style="text-align:center;">
+            <div><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong></div>
+            <div><strong>Độc lập - Tự do - Hạnh phúc</strong></div>
+          </div>
+        </div>
+
+        <div class="doc-title-center">TRÍCH BIÊN BẢN HỘI CHẨN DINH DƯỠNG</div>
+
+        <table class="doc-meta-table">
+          <tr>
+            <td><strong>Họ và tên:</strong> ${escapeHtml(hoTen)}</td>
+            <td><strong>Tuổi:</strong> ${escapeHtml(tuoi)}</td>
+            <td><strong>Giới tính:</strong> ${escapeHtml(gioi)}</td>
+          </tr>
+          <tr>
+            <td><strong>Tại buồng số:</strong> ${escapeHtml(buong)}</td>
+            <td colspan="2"><strong>Khoa:</strong> ${escapeHtml(khoa)}</td>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>Chẩn đoán:</strong> .....................................................</td>
+            <td><strong>Thời gian:</strong> Ngày ${escapeHtml(day)}/${escapeHtml(month)}/${escapeHtml(year)}</td>
+          </tr>
+        </table>
+
+        <table class="m2-grid-table">
+          <thead>
+            <tr>
+              <th colspan="3">ĐÁNH GIÁ TÌNH TRẠNG DINH DƯỠNG</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="width:33%;">
+                <div>Cân nặng hiện tại: ${escapeHtml(w)} kg</div>
+                <div>Chiều cao: ${escapeHtml(h)} cm</div>
+                <div>BMI: ${escapeHtml(bmi)} kg/m²</div>
+                <div>Sụt cân: ${lostKg || lostPct ? `Giảm ${escapeHtml(lostKg || "...")} kg (${escapeHtml(lostPct || "...%")}) trong ${escapeHtml(tgSo || "...")} ${escapeHtml(tgDonVi || "")}` : "không rõ / không"}</div>
+                <div>Nuôi dưỡng hiện tại: ${escapeHtml(kpReport)}</div>
+                <div>- Miệng: E(kcal): ${escapeHtml(eVal)} P(g): ${escapeHtml(pVal)}</div>
+                ${lossAmt ? `<div>- Giảm ăn ${escapeHtml(lossAmt)}${lossPeriod ? ` trong ${escapeHtml(lossPeriod)}` : ""}</div>` : ""}
+              </td>
+              <td style="width:34%;">
+                <div><strong>Khám dinh dưỡng</strong></div>
+                <div>- Tri giác: ${escapeHtml([triGiac, tiepXuc].filter(Boolean).join(", ") || "...")}${sot ? ` - Sốt: ${escapeHtml(sot)}` : ""}</div>
+                ${phu ? `<div>- ${escapeHtml(phu)}</div>` : ""}
+                <div>- ${escapeHtml([da, cungMac, niemMac].filter(Boolean).join(", ") || "Da, niêm mạc...")}</div>
+                ${teoCo ? `<div>- ${escapeHtml(teoCo)}</div>` : ""}
+                <div>- Triệu chứng đường tiêu hóa: ${escapeHtml(digestSummary)}</div>
+              </td>
+              <td style="width:33%;">
+                <div><strong>Cận lâm sàng (${escapeHtml(headers[firstColIdx] || "")}):</strong></div>
+                ${clsLines}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="m2-normal-lines" style="font-weight:normal;">
+          <div>- Chẩn đoán dinh dưỡng: ${escapeHtml(lastAutoEval.glimFullConclusion || "..................................................")}</div>
+          <div>- Nhu cầu dinh dưỡng (Năng lượng, Protein): ....................................................</div>
+          <div>- Đường nuôi dưỡng: ........................................................................</div>
+          <div>- Chế độ ăn: ${planDietText ? escapeHtml(planDietText) : ".............................................................................."}</div>
+          <div>- Dinh dưỡng tĩnh mạch: ...................................................................</div>
+          <div>- Vitamin/khoáng chất/probiotics: ........................................................</div>
+          <div>- Đề xuất xét nghiệm: .....................................................................</div>
+          <div>- Theo dõi: ..................................................................................</div>
+          <div>- Hội chẩn lại: ..............................................................................</div>
+        </div>
+
+        <div class="sig-row">
+          <div class="sig-box">
+            <div><em>Ngày ${escapeHtml(day)} tháng ${escapeHtml(month)} năm ${escapeHtml(year)}</em></div>
+            <div>Người hội chẩn</div>
+            <div style="height:44px;"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    updateFileNamePreview();
+  }
+
+  function switchReportTemplate(tplNum) {
+    activeTemplate = tplNum;
+    document.getElementById("btnMau1").classList.toggle("active", tplNum === 1);
+    document.getElementById("btnMau2").classList.toggle("active", tplNum === 2);
+    syncReportFromInputs(true);
+  }
+
+  function buildExportBaseName() {
+    const rawDate = document.getElementById("ngayHoiChan").value || new Date().toISOString().slice(0, 10);
+    const parts = rawDate.split("-");
+    const dateStr = parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : rawDate;
+    const coSo = document.getElementById("coSoSelect").value || "HN";
+    const khoa = getRadioVal("khoaChon") || "Khoa";
+    const tenBN = document.getElementById("hoTenBN").value.trim() || "BenhNhan";
+    return `${dateStr} - ${coSo} - ${khoa} - ${tenBN}`.replace(/[\/:*?"<>|]+/g, "_");
+  }
+
+  function updateFileNamePreview() {
+    document.getElementById("exportFileNameLabel").textContent = buildExportBaseName() + ".doc";
+    document.getElementById("fileNamePreviewBadge").textContent = "File xuất: " + buildExportBaseName() + ".doc";
+  }
+
+  function exportReportToWord() {
+    const baseName = buildExportBaseName();
+    const contentHtml = document.getElementById("reportWordPage").innerHTML;
+    const wordDoc = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office'
+            xmlns:w='urn:schemas-microsoft-com:office:word'
+            xmlns='http://www.w3.org/TR/REC-html40'>
+      <head>
+        <meta charset='utf-8'>
+        <title>${escapeHtml(baseName)}</title>
+        <style>
+          @page { size: A4 portrait; margin: 16mm 16mm 18mm 18mm; }
+          body { font-family: "Times New Roman", Times, serif; font-size: 13pt; line-height: 1.38; color: #000; }
+          table { width: 100%; border-collapse: collapse; }
+          .m1-cls-float { float: right; width: 43%; margin: 0 0 8px 14px; }
+          .doc-cls-table th, .doc-cls-table td, .m2-grid-table th, .m2-grid-table td { border: 1px solid #000; padding: 4px 6px; }
+          .doc-title-center { text-align: center; font-weight: bold; font-size: 14pt; margin: 8px 0 10px; }
+          .m2-normal-lines div { font-weight: normal; }
+          .sig-row { text-align: right; margin-top: 14px; clear: both; }
+          .sig-box { display: inline-block; width: 220px; text-align: center; }
+        </style>
+      </head>
+      <body>${contentHtml}</body>
+      </html>
+    `;
+    const blob = new Blob(["\ufeff", wordDoc], { type: "application/msword;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${baseName}.doc`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // Danh sách chung: Ngày tháng năm - khoa - tên BN
+  async function luuVaGuiDanhSachChung() {
+    const tenBN = document.getElementById("hoTenBN").value.trim();
+    if (!tenBN) {
+      alert("Vui lòng nhập Họ tên bệnh nhân trước khi lưu phiếu hội chẩn.");
+      return;
+    }
+    const rawDate = document.getElementById("ngayHoiChan").value || new Date().toISOString().slice(0, 10);
+    const p = rawDate.split("-");
+    const dateVN = p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : rawDate;
+    const khoa = getRadioVal("khoaChon") || "Chưa chọn khoa";
+    const coSo = document.getElementById("coSoSelect").value || "HN";
+    const entryName = `${dateVN} - ${khoa} - ${tenBN}`;
+    const reportHtml = document.getElementById("reportWordPage").innerHTML;
+
+    const record = {
+      id: "HC_" + Date.now(),
+      entryName,
+      exportFileName: buildExportBaseName(),
+      coSo,
+      template: activeTemplate,
+      summary: lastAutoEval.glimDiag || "",
+      reportHtml,
+      savedAt: new Date().toISOString()
+    };
+
+    generalConsultList.unshift(record);
+    localStorage.setItem("hc_general_consult_v2", JSON.stringify(generalConsultList));
+    renderGeneralList();
+
+    const toast = document.getElementById("mainToast");
+    toast.textContent = `Đang lưu "${entryName}" lên Google Sheets...`;
+
+    try {
+      await fetch(WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "saveConsultationReport",
+          entryName,
+          exportFileName: record.exportFileName,
+          coSo,
+          khoa,
+          hoTenBN: tenBN,
+          ngayHoiChan: dateVN,
+          template: activeTemplate,
+          summary: record.summary,
+          reportHtml
+        })
+      });
+      toast.textContent = `✅ Đã lưu phiếu "${entryName}" vào danh sách chung và gửi lên Google Sheets!`;
+    } catch (e) {
+      toast.textContent = `✅ Đã lưu phiếu "${entryName}" vào danh sách chung trên thiết bị.`;
+    }
+  }
+
+  function renderGeneralList() {
+    const q = (document.getElementById("searchGeneralList").value || "").toLowerCase().trim();
+    const tbody = document.getElementById("generalListBody");
+    const items = generalConsultList.filter(x => !q || (x.entryName || "").toLowerCase().includes(q) || (x.summary || "").toLowerCase().includes(q));
+    document.getElementById("countGeneralList").textContent = items.length;
+
+    if (!items.length) {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Chưa có phiếu hội chẩn nào trong danh sách chung.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = items.map(item => `
+      <tr>
+        <td><strong>${escapeHtml(item.entryName)}</strong></td>
+        <td>Mẫu ${item.template || 1} (${escapeHtml(item.coSo || "HN")})</td>
+        <td>${escapeHtml(item.summary || "")}</td>
+        <td>
+          <button type="button" class="btn btn-secondary" style="padding:4px 8px; font-size:0.76rem;" onclick="loadSavedReport('${item.id}')">Mở sửa</button>
+          <button type="button" class="btn btn-danger" onclick="deleteGeneralReport('${item.id}')">Xóa</button>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  function loadSavedReport(id) {
+    const found = generalConsultList.find(x => x.id === id);
+    if (!found) return;
+    switchReportTemplate(found.template || 1);
+    document.getElementById("reportWordPage").innerHTML = found.reportHtml;
+    document.getElementById("reportWordPage").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function deleteGeneralReport(id) {
+    generalConsultList = generalConsultList.filter(x => x.id !== id);
+    localStorage.setItem("hc_general_consult_v2", JSON.stringify(generalConsultList));
+    renderGeneralList();
+  }
+
+  // Phần 2: Danh sách bệnh nhân cần theo dõi lại
+  function toggleCustomDays() {
+    const mode = getRadioVal("loaiTheoDoi");
+    const inp = document.getElementById("soNgayTuyChon");
+    inp.disabled = mode !== "custom";
+    if (mode === "custom") inp.focus();
+    updateFollowupPreview();
+  }
+
+  function computeFollowup() {
+    const mode = getRadioVal("loaiTheoDoi");
+    if (mode === "none") return { active: false, type: "none", label: "Không theo dõi", nextDate: "" };
+    const baseStr = document.getElementById("ngayHoiChan").value;
+    const baseDate = baseStr ? new Date(baseStr + "T00:00:00") : new Date();
+    const fmt = d => `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;
+
+    if (mode === "daily") {
+      return { active: true, type: "daily", label: "Hàng ngày", nextDate: fmt(baseDate) };
+    }
+    const days = mode === "custom" ? parseInt(document.getElementById("soNgayTuyChon").value, 10) : parseInt(mode, 10);
+    if (!days || days < 1) return { active: true, type: "days", label: "Tùy chọn", nextDate: "Nhập số ngày" };
+    const target = new Date(baseDate);
+    target.setDate(target.getDate() + days);
+    return { active: true, type: "days", label: `Sau ${days} ngày`, nextDate: fmt(target) };
+  }
+
+  function updateFollowupPreview() {
+    const info = computeFollowup();
+    const el = document.getElementById("followupPreview");
+    if (!info.active) {
+      el.innerHTML = `Ngày theo dõi dự kiến: <strong>Không đưa vào DS theo dõi</strong>`;
+    } else if (info.type === "daily") {
+      el.innerHTML = `Tần suất: <strong>Hàng ngày</strong> • Từ ngày: <strong>${info.nextDate}</strong>`;
+    } else {
+      el.innerHTML = `Tần suất: <strong>${info.label}</strong> • Ngày theo dõi tới: <strong>${info.nextDate}</strong>`;
+    }
+  }
+
+  function themVaoDsTheoDoi() {
+    const tenBN = document.getElementById("hoTenBN").value.trim();
+    if (!tenBN) {
+      alert("Vui lòng nhập Họ tên bệnh nhân.");
+      return;
+    }
+    const info = computeFollowup();
+    if (!info.active) {
+      alert("Hãy chọn tần suất theo dõi lại (Hàng ngày, Sau 1/2/3 ngày hoặc Tùy chọn).");
+      return;
+    }
+    followupList.unshift({
+      id: "TD_" + Date.now(),
+      hoTenBN: tenBN,
+      tuoi: document.getElementById("tuoiBN").value.trim(),
+      khoa: getRadioVal("khoaChon") || "",
+      canNang: document.getElementById("canNangHT").value.trim(),
+      bmi: document.getElementById("bmiVal").value.trim(),
+      loaiTheoDoi: info.type,
+      nhanTheoDoi: info.label,
+      ngayTheoDoiTiep: info.nextDate,
+      danhGia: `${lastAutoEval.glimDiag || ""} | ${lastAutoEval.refeedingRisk || ""}`
+    });
+    localStorage.setItem("hc_followup_v2", JSON.stringify(followupList));
+    renderFollowupTable();
+    document.getElementById("mainToast").textContent = `✅ Đã thêm "${tenBN}" vào Danh sách theo dõi lại (${info.label}).`;
+  }
+
+  async function taiDanhSachTuSheet() {
+    try {
+      const resp = await fetch(`${WEB_APP_URL}?action=getFollowups`);
+      const data = await resp.json();
+      if (data && Array.isArray(data.items)) {
+        followupList = data.items;
+        localStorage.setItem("hc_followup_v2", JSON.stringify(followupList));
+        renderFollowupTable();
+      }
+    } catch (e) {
+      renderFollowupTable();
+    }
+  }
+
+  function deleteFollowup(id) {
+    followupList = followupList.filter(x => x.id !== id);
+    localStorage.setItem("hc_followup_v2", JSON.stringify(followupList));
+    renderFollowupTable();
+  }
+
+  function renderFollowupTable() {
+    const q = (document.getElementById("searchFollowup").value || "").toLowerCase().trim();
+    const fType = document.getElementById("filterFollowupType").value;
+    const tbody = document.getElementById("followupTableBody");
+
+    const list = followupList.filter(item => {
+      if (fType !== "ALL" && item.loaiTheoDoi !== fType) return false;
+      const hay = `${item.hoTenBN || ""} ${item.khoa || ""} ${item.danhGia || ""}`.toLowerCase();
+      return !q || hay.includes(q);
+    });
+    document.getElementById("countFollowup").textContent = list.length;
+
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">Chưa có bệnh nhân nào trong danh sách theo dõi lại.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list.map(item => `
+      <tr>
+        <td><strong>${escapeHtml(item.hoTenBN)}</strong>${item.tuoi ? ` (${escapeHtml(item.tuoi)}t)` : ""}</td>
+        <td>${escapeHtml(item.khoa || "-")}${item.canNang ? ` • ${escapeHtml(item.canNang)}kg` : ""}</td>
+        <td><span class="badge ${item.loaiTheoDoi === "daily" ? "badge-daily" : "badge-days"}">${escapeHtml(item.nhanTheoDoi || "")}</span></td>
+        <td><strong>${escapeHtml(item.ngayTheoDoiTiep || "-")}</strong></td>
+        <td style="font-size:0.79rem;">${escapeHtml(item.danhGia || "")}</td>
+        <td><button type="button" class="btn btn-danger" onclick="deleteFollowup('${item.id}')">Xóa</button></td>
+      </tr>
+    `).join("");
+  }
+
+  // Phần 3: Tra cứu riêng từng mã thực đơn & sữa / dịch truyền
+  function switchLookupTab(tab) {
+    activeLookupTab = tab;
+    document.getElementById("tabMeals").classList.toggle("active", tab === "meals");
+    document.getElementById("tabNutrition").classList.toggle("active", tab === "nutrition");
+    renderLookupList();
+  }
+
+  function renderLookupList() {
+    const q = (document.getElementById("lookupSearch").value || "").toLowerCase().trim();
+    const src = activeLookupTab === "meals" ? MEAL_CATALOG : NUTRITION_CATALOG;
+    const items = src.filter(it => `${it.code} ${it.name || ""} ${it.group || ""} ${it.stats} ${it.note}`.toLowerCase().includes(q));
+    window._filteredLookup = items;
+
+    const el = document.getElementById("lookupList");
+    if (!items.length) {
+      el.innerHTML = `<div style="text-align:center; color:var(--muted); padding:14px;">Không có mục phù hợp.</div>`;
+      return;
+    }
+
+    el.innerHTML = items.map((it, idx) => `
+      <div class="lookup-item">
+        <div class="lookup-top">
+          <div class="lookup-code">${escapeHtml(it.code)} — ${escapeHtml(it.name || it.group || "")}</div>
+          <div class="lookup-actions">
+            <button type="button" class="btn-insert" onclick="insertLookupItem(${idx}, 'current')">+ Khẩu phần HT</button>
+            <button type="button" class="btn-insert-plan" onclick="insertLookupItem(${idx}, 'plan')">+ Hướng ĐT tiếp</button>
+          </div>
+        </div>
+        <div class="lookup-stats">${escapeHtml(it.stats)}</div>
+        <div class="lookup-note">${escapeHtml(it.note)}</div>
+      </div>
+    `).join("");
+  }
+
+  function insertLookupItem(idx, target) {
+    const it = (window._filteredLookup || [])[idx];
+    if (!it) return;
+    const ep = extractEPFromStats(it.stats);
+    const title = getItemDisplayTitle(it);
+
+    if (target === "plan") {
+      planInsertedItems.push({
+        id: "PL_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        code: it.code,
+        title,
+        ep
+      });
+      renderInsertedPlanList();
+    } else {
+      currentInsertedItems.push({
+        id: "CR_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        code: it.code,
+        title,
+        ep
+      });
+      manualEPOverride = false;
+      renderInsertedCurrentList();
+      recalcTotalEPFromInserted();
+    }
+
+    evaluateClinicalScores();
+    syncReportFromInputs();
+  }
+
+  function renderInsertedCurrentList() {
+    const wrap = document.getElementById("currentIntakeListWrap");
+    const listEl = document.getElementById("currentIntakeList");
+    if (!currentInsertedItems.length) {
+      wrap.style.display = "none";
+      listEl.innerHTML = "";
+      return;
+    }
+    wrap.style.display = "block";
+    listEl.innerHTML = currentInsertedItems.map((item, i) => {
+      const epStr = formatCompactEP(item.ep);
+      return `
+        <div class="inserted-item-row">
+          <div class="inserted-item-text">
+            <strong>${i + 1}. ${escapeHtml(item.title)}</strong>
+            ${epStr ? `<span class="inserted-item-ep"> — ${escapeHtml(epStr)}</span>` : ""}
+          </div>
+          <button type="button" class="btn btn-danger" onclick="removeInsertedCurrentItem('${item.id}')">Xóa</button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function removeInsertedCurrentItem(id) {
+    currentInsertedItems = currentInsertedItems.filter(x => x.id !== id);
+    manualEPOverride = false;
+    renderInsertedCurrentList();
+    recalcTotalEPFromInserted();
+    evaluateClinicalScores();
+    syncReportFromInputs();
+  }
+
+  function clearInsertedCurrentIntake() {
+    currentInsertedItems = [];
+    manualEPOverride = false;
+    renderInsertedCurrentList();
+    recalcTotalEPFromInserted();
+    evaluateClinicalScores();
+    syncReportFromInputs();
+  }
+
+  function recalcTotalEPFromInserted() {
+    if (manualEPOverride) return;
+    const eInput = document.getElementById("kpNangLuong");
+    const pInput = document.getElementById("kpDam");
+
+    if (!currentInsertedItems.length) {
+      eInput.value = "";
+      pInput.value = "";
+      return;
+    }
+
+    let sumEMin = 0, sumEMax = 0, sumPMin = 0, sumPMax = 0;
+    currentInsertedItems.forEach(item => {
+      sumEMin += item.ep.eMin || 0;
+      sumEMax += item.ep.eMax || 0;
+      sumPMin += item.ep.pMin || 0;
+      sumPMax += item.ep.pMax || 0;
+    });
+
+    if (sumEMin > 0) {
+      eInput.value = sumEMin === sumEMax ? `${roundClean(sumEMin)} Kcal` : `${roundClean(sumEMin)}–${roundClean(sumEMax)} Kcal`;
+    } else {
+      eInput.value = "";
+    }
+
+    if (sumPMin > 0) {
+      pInput.value = sumPMin === sumPMax ? `${roundClean(sumPMin)} g` : `${roundClean(sumPMin)}–${roundClean(sumPMax)} g`;
+    } else {
+      pInput.value = "";
+    }
+  }
+
+  function onManualEPInput() {
+    manualEPOverride = true;
+    recalcNutrition('intake');
+  }
+
+  function renderInsertedPlanList() {
+    const listEl = document.getElementById("planIntakeList");
+    const clearBtn = document.getElementById("btnClearPlanItems");
+    if (!planInsertedItems.length) {
+      listEl.innerHTML = "";
+      clearBtn.style.display = "none";
+      return;
+    }
+    clearBtn.style.display = "inline-flex";
+    listEl.innerHTML = planInsertedItems.map((item, i) => {
+      const epStr = formatCompactEP(item.ep);
+      return `
+        <div class="inserted-item-row" style="border-left-color:#0f766e;">
+          <div class="inserted-item-text">
+            <strong>${i + 1}. ${escapeHtml(item.title)}</strong>
+            ${epStr ? `<span class="inserted-item-ep"> — ${escapeHtml(epStr)}</span>` : ""}
+          </div>
+          <button type="button" class="btn btn-danger" onclick="removeInsertedPlanItem('${item.id}')">Xóa</button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function removeInsertedPlanItem(id) {
+    planInsertedItems = planInsertedItems.filter(x => x.id !== id);
+    renderInsertedPlanList();
+    syncReportFromInputs();
+  }
+
+  function clearInsertedPlanItems() {
+    planInsertedItems = [];
+    renderInsertedPlanList();
+    syncReportFromInputs();
+  }
+
+  function resetAllInputs() {
+    document.querySelectorAll("input[type='text'], input[type='number'], textarea").forEach(el => {
+      if (el.id !== "lookupSearch" && el.id !== "searchFollowup" && el.id !== "searchGeneralList") {
+        el.value = "";
+      }
+    });
+    document.querySelectorAll("input[type='radio']").forEach(r => { r.checked = false; });
+    const noFollow = document.querySelector("input[name='loaiTheoDoi'][value='none']");
+    if (noFollow) noFollow.checked = true;
+    currentInsertedItems = [];
+    planInsertedItems = [];
+    manualEPOverride = false;
+    renderInsertedCurrentList();
+    renderInsertedPlanList();
+    document.getElementById("ngayHoiChan").valueAsDate = new Date();
+    evaluateClinicalScores();
+    updateFollowupPreview();
+    syncReportFromInputs(true);
+  }
+
+  function escapeHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function escapeAttr(s) {
+    return escapeHtml(s).replace(/'/g, "&#39;");
+  }
+
+  document.getElementById("ngayHoiChan").valueAsDate = new Date();
+  initDepartments();
+  initSymptomsUI();
+  renderClsInputTable();
+  evaluateClinicalScores();
+  updateFollowupPreview();
+  renderFollowupTable();
+  renderGeneralList();
+  renderLookupList();
+  syncReportFromInputs(true);
+</script>
+</body>
+</html>
