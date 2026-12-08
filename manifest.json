@@ -1,0 +1,25 @@
+{
+  "name": "Hội Chẩn & Theo Dõi Dinh Dưỡng Lâm Sàng",
+  "short_name": "Dinh Dưỡng LS",
+  "description": "Phiếu hội chẩn dinh dưỡng, tính nhanh năng lượng & đạm, lịch theo dõi lại và tra cứu thực đơn, sữa & dịch truyền.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20192%20192%27><rect%20width=%27192%27%20height=%27192%27%20rx=%2736%27%20fill=%27%230f766e%27/><circle%20cx=%2796%27%20cy=%2772%27%20r=%2730%27%20fill=%27%23f0fdfa%27/><path%20d=%27M42%20156c0-28%2024-46%2054-46s54%2018%2054%2046%27%20fill=%27%23f0fdfa%27/><rect%20x=%27128%27%20y=%2724%27%20width=%2740%27%20height=%2740%27%20rx=%2710%27%20fill=%27%230284c7%27/><path%20d=%27M148%2032v24M136%2044h24%27%20stroke=%27%23ffffff%27%20stroke-width=%275%27%20stroke-linecap=%27round%27/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20512%20512%27><rect%20width=%27512%27%20height=%27512%27%20rx=%2796%27%20fill=%27%230f766e%27/><circle%20cx=%27256%27%20cy=%27192%27%20r=%2780%27%20fill=%27%23f0fdfa%27/><path%20d=%27M112%20416c0-75%2064-122%20144-122s144%2047%20144%20122%27%20fill=%27%23f0fdfa%27/><rect%20x=%27340%27%20y=%2764%27%20width=%27108%27%20height=%27108%27%20rx=%2726%27%20fill=%27%230284c7%27/><path%20d=%27M394%2086v64M362%20118h64%27%20stroke=%27%23ffffff%27%20stroke-width=%2714%27%20stroke-linecap=%27round%27/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
